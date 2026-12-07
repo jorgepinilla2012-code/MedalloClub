@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Check, CheckCircle2, Copy, Truck, Upload, X } from 'lucide-react';
 import { formatCOP } from '../data/catalog';
 import {
@@ -42,6 +42,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [errorMsg, setErrorMsg] = useState('');
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
 
+  const [submitting, setSubmitting] = useState(false);
+  const busy = useRef(false);
+  const attempt = useRef<{payload:string;reference:string}|null>(null);
   if (!isOpen) return null;
 
   const selectedDept =
@@ -85,7 +88,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     reader.readAsDataURL(file);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -101,7 +104,21 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       return;
     }
 
-    const orderNum = `MC-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    if (busy.current) return;
+    if (paymentMode === 'ahora' && !paymentReference.trim()) { setErrorMsg('Ingresa la referencia bancaria. El almacenamiento de imágenes aún no está habilitado.'); return; }
+    const payload = {name:customerName.trim(),document:documentId.trim(),phone:phone.trim(),email:email.trim(),address:address.trim(),notes:addressNotes.trim(),department_id:departmentId,city,bank:selectedBank.id,payment_reference:paymentMode==='ahora'?paymentReference.trim():'',total,items:items.map(i=>({productId:i.productId,colorId:i.color.id,size:i.size,quantity:i.quantity}))};
+    const serialized=JSON.stringify(payload);
+    if(attempt.current?.payload!==serialized)attempt.current={payload:serialized,reference:'checkout:'+crypto.randomUUID()};
+    busy.current=true;setSubmitting(true);
+    let orderNum:string;
+    try {
+      const response=await fetch('https://zfjjddbnvjnzoanakrdn.supabase.co/functions/v1/mc-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,reference:attempt.current.reference})});
+      const result=await response.json();
+      if(!response.ok||!result.order_number)throw new Error(result.error||'No se pudo registrar el pedido');
+      orderNum='MC-'+result.order_number;
+    } catch(e) {setErrorMsg(e instanceof Error?e.message:'No se pudo registrar el pedido');return;}
+    finally {busy.current=false;setSubmitting(false);}
+
     const newOrder: OrderRecord = {
       orderNumber: orderNum,
       createdAt: new Date().toISOString(),
@@ -130,6 +147,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       estimatedDelivery: selectedDept.estimatedDays,
     };
 
+    attempt.current=null;
     setConfirmedOrder(newOrder);
     onOrderCreated(newOrder);
   };
@@ -182,7 +200,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </h2>
           <button
             type="button"
-            onClick={confirmedOrder ? handleCloseAfterConfirm : onClose}
+            disabled={submitting} onClick={confirmedOrder ? handleCloseAfterConfirm : onClose}
             aria-label="Cerrar checkout"
             className="w-10 h-10 flex items-center justify-center rounded-lg text-[#A3A098] hover:text-[#F4F3EF] hover:bg-white/[0.06] cursor-pointer"
           >
@@ -604,7 +622,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 )}
 
                 <button
-                  type="submit"
+                  type="submit" disabled={submitting}
                   className="mt-5 w-full py-3.5 px-5 min-h-[44px] text-sm font-semibold text-[#0B0B0D] bg-[#D4A843] hover:bg-[#E0B755] rounded-lg transition-colors cursor-pointer"
                 >
                   Confirmar pedido
