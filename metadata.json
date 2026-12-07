@@ -1,0 +1,6 @@
+{
+  "name": "Medallo Club — Gorras y Streetwear Personalizado",
+  "description": "Tienda oficial de gorras bordadas 3D, busos y camisetas con temáticas de Poker Medellín y Barrios de Medellín. Envíos a toda Colombia y pago por consignación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
