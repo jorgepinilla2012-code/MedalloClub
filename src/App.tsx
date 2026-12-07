@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
+import { AdminOrdersPage } from './components/AdminOrdersPage';
 import { CheckoutModal } from './components/CheckoutModal';
 import { HeroSection } from './components/HeroSection';
 import { OrdersPage } from './components/OrdersPage';
@@ -44,6 +45,7 @@ function getInitialPage(): PageRoute {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(getInitialPage);
+  const [adminMode, setAdminMode] = useState(window.location.hash === '#admin');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('todos');
   const [themeFilter, setThemeFilter] = useState<ThemeFilter>('todos');
   const [onlyLatest, setOnlyLatest] = useState<boolean>(false);
@@ -78,6 +80,7 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
+      setAdminMode(window.location.hash === '#admin');
       const target = HASH_TO_PAGE[window.location.hash] || 'inicio';
       setCurrentPage(target);
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -316,6 +319,8 @@ export default function App() {
       </div>
     );
   };
+
+  if (adminMode) return <AdminOrdersPage />;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0B0B0D] text-[#F4F3EF]">
