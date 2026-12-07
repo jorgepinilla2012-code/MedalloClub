@@ -7,6 +7,7 @@ type Order = {
  order_status: string; payment_status: string; total_amount: number; created_at: string;
  admin_notes: string | null;
 };
+type Item = { id: string; product_name: string; variant_name: string | null; quantity: number; unit_price: number; line_total: number };
 type Payment = { id: string; method: string; status: string; amount: number; transaction_reference: string | null };
 type Shipment = { id: string; carrier: string | null; tracking_number: string | null; shipping_status: string };
 const fmt = (v: number) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(v || 0);
@@ -20,6 +21,7 @@ export function AdminOrdersPage() {
  const [password, setPassword] = useState('');
  const [orders,setOrders] = useState<Order[]>([]);
  const [active,setActive] = useState<Order | null>(null);
+ const [items,setItems] = useState<Item[]>([]);
  const [payments,setPayments] = useState<Payment[]>([]);
  const [shipments,setShipments] = useState<Shipment[]>([]);
  const [loading,setLoading] = useState(false);
@@ -55,13 +57,14 @@ export function AdminOrdersPage() {
   finally { setLoading(false); }
  }
  async function select(o: Order) {
-  setActive(o); setNotes(o.admin_notes || ''); setPayments([]); setShipments([]);
+  setActive(o); setNotes(o.admin_notes || ''); setPayments([]); setShipments([]); setItems([]);
   try {
-   const [p,s] = await Promise.all([
+   const [p,s,i] = await Promise.all([
     supabaseRequest<Payment[]>('mc_order_payments?select=*&order_id=eq.'+o.id,token!),
-    supabaseRequest<Shipment[]>('mc_order_shipments?select=*&order_id=eq.'+o.id,token!)
+    supabaseRequest<Shipment[]>('mc_order_shipments?select=*&order_id=eq.'+o.id,token!),
+    supabaseRequest<Item[]>('mc_order_items?select=*&order_id=eq.'+o.id,token!)
    ]);
-   setPayments(p); setShipments(s);
+   setPayments(p); setShipments(s); setItems(i);
   } catch(e) { setError((e as Error).message); }
  }
  async function update(patch: Record<string, unknown>) {
@@ -87,6 +90,7 @@ export function AdminOrdersPage() {
    await select(active);setTracking('');
   } catch(e){setError((e as Error).message);}
  }
+ const confirmed = payments.filter(p=>p.status==='confirmado').reduce((n,p)=>n+Number(p.amount),0);
  const shown=orders.filter(o=>[o.order_number,o.customer_name,o.customer_phone,o.order_status].some(v=>String(v||'').toLowerCase().includes(filter.toLowerCase())));
  const input='w-full rounded-lg border border-white/20 bg-[#121216] px-3 py-2 text-sm text-white';
  const btn='rounded-lg bg-[#D4A843] px-4 py-2 text-sm font-bold text-[#101014] disabled:opacity-50';
@@ -111,6 +115,7 @@ export function AdminOrdersPage() {
  {active&&<section className="mt-7 rounded-xl border border-[#D4A843]/40 bg-white/[0.03] p-5 space-y-5">
  <div className="flex justify-between"><h2 className="text-xl font-bold">Pedido MC-{active.order_number} — {active.customer_name}</h2><button onClick={()=>setActive(null)}>✕</button></div>
  <p className="text-sm text-[#bbb]">{active.customer_phone} · {active.customer_email} · {active.delivery_address}, {active.delivery_city}</p>
+ <div className="rounded-lg border border-white/10 p-4"><h3 className="font-semibold mb-3">Productos del pedido</h3>{items.map(i=><div key={i.id} className="flex justify-between gap-3 py-2 border-b border-white/10"><span>{i.product_name} · {i.variant_name} × {i.quantity}</span><span>{fmt(i.line_total)}</span></div>)}<div className="mt-3 grid grid-cols-3 gap-2 text-sm"><div>Total: {fmt(active.total_amount)}</div><div>Confirmado: {fmt(confirmed)}</div><div>Saldo: {fmt(Math.max(0,Number(active.total_amount)-confirmed))}</div></div></div>
  <div className="grid md:grid-cols-3 gap-4">
  <div><label className={label}>Estado del pedido</label><select className={input} value={active.order_status} onChange={e=>void update({order_status:e.target.value})}>{orderStates.map(s=><option key={s}>{s}</option>)}</select></div>
  <div><label className={label}>Estado del pago</label><select className={input} value={active.payment_status} onChange={e=>void update({payment_status:e.target.value})}>{paymentStates.map(s=><option key={s}>{s}</option>)}</select></div>
