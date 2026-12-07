@@ -1,0 +1,126 @@
+import React, { useEffect, useState } from 'react';
+import { supabaseRequest, signInAdmin, signOutAdmin, restoreSession } from '../lib/medalloSupabase';
+
+type Order = {
+ id: string; order_number: number; customer_name: string; customer_phone: string | null;
+ customer_email: string | null; delivery_address: string | null; delivery_city: string | null;
+ order_status: string; payment_status: string; total_amount: number; created_at: string;
+ admin_notes: string | null;
+};
+type Payment = { id: string; method: string; status: string; amount: number; transaction_reference: string | null };
+type Shipment = { id: string; carrier: string | null; tracking_number: string | null; shipping_status: string };
+const fmt = (v: number) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(v || 0);
+const orderStates = ['nuevo','confirmado','preparando','despachado','entregado','cancelado'];
+const paymentStates = ['pendiente','parcial','pagado','rechazado','reembolsado'];
+const shippingStates = ['pendiente','preparando','despachado','en_transito','entregado','devuelto'];
+
+export function AdminOrdersPage() {
+ const [token, setToken] = useState<string | null>(null);
+ const [email, setEmail] = useState('');
+ const [password, setPassword] = useState('');
+ const [orders,setOrders] = useState<Order[]>([]);
+ const [active,setActive] = useState<Order | null>(null);
+ const [payments,setPayments] = useState<Payment[]>([]);
+ const [shipments,setShipments] = useState<Shipment[]>([]);
+ const [loading,setLoading] = useState(false);
+ const [error,setError] = useState('');
+ const [filter,setFilter] = useState('');
+ const [notes,setNotes] = useState('');
+ const [paymentMethod,setPaymentMethod] = useState('transferencia');
+ const [paymentAmount,setPaymentAmount] = useState('');
+ const [paymentReference,setPaymentReference] = useState('');
+ const [carrier,setCarrier] = useState('');
+ const [tracking,setTracking] = useState('');
+ const [shippingState,setShippingState] = useState('pendiente');
+ useEffect(() => { void restoreSession().then((t) => { if (t) setToken(t); }); }, []);
+ async function load(t = token) {
+  if (!t) return;
+  setLoading(true); setError('');
+  try { const data = await supabaseRequest<Order[]>('mc_orders?select=*&order=created_at.desc&limit=500', t); setOrders(data); }
+  catch(e) { setError((e as Error).message); }
+  finally { setLoading(false); }
+ }
+ useEffect(() => { if (token) void load(token); }, [token]);
+ async function login(e: React.FormEvent) {
+  e.preventDefault(); setLoading(true); setError('');
+  try {
+   const t = await signInAdmin(email,password);
+   const profile = await supabaseRequest<{user_id:string}[]>('mc_admin_users?select=user_id&limit=1',t);
+   if (!profile.length) { signOutAdmin(); throw new Error('Esta cuenta no tiene autorización administrativa.'); }
+   setToken(t); setPassword('');
+  } catch(e) { setError((e as Error).message); }
+  finally { setLoading(false); }
+ }
+ async function select(o: Order) {
+  setActive(o); setNotes(o.admin_notes || '');
+  try {
+   const [p,s] = await Promise.all([
+    supabaseRequest<Payment[]>('mc_order_payments?select=*&order_id=eq.'+o.id,token!),
+    supabaseRequest<Shipment[]>('mc_order_shipments?select=*&order_id=eq.'+o.id,token!)
+   ]);
+   setPayments(p); setShipments(s);
+  } catch(e) { setError((e as Error).message); }
+ }
+ async function update(patch: Record<string, unknown>) {
+  if (!active || !token) return;
+  setError('');
+  try {
+   const result = await supabaseRequest<Order[]>('mc_orders?id=eq.'+active.id,token,{method:'PATCH',body:JSON.stringify(patch),headers:{Prefer:'return=representation'}});
+   if (!result.length) throw new Error('No se pudo actualizar el pedido.');
+   setActive(result[0]); setOrders(prev=>prev.map(o=>o.id===result[0].id?result[0]:o));
+  } catch(e){setError((e as Error).message);}
+ }
+ async function addPayment(e: React.FormEvent) {
+  e.preventDefault(); if (!active || !token) return;
+  try {
+   await supabaseRequest('mc_order_payments',token,{method:'POST',body:JSON.stringify({order_id:active.id,method:paymentMethod,amount:Number(paymentAmount),transaction_reference:paymentReference||null,status:'confirmado',payment_date:new Date().toISOString()})});
+   await select(active); setPaymentAmount('');setPaymentReference('');
+  } catch(e){setError((e as Error).message);}
+ }
+ async function addShipment(e: React.FormEvent) {
+  e.preventDefault(); if (!active || !token) return;
+  try {
+   await supabaseRequest('mc_order_shipments',token,{method:'POST',body:JSON.stringify({order_id:active.id,carrier,tracking_number:tracking,shipping_status:shippingState,shipped_at:shippingState==='despachado'?new Date().toISOString():null})});
+   await select(active);setTracking('');
+  } catch(e){setError((e as Error).message);}
+ }
+ const shown=orders.filter(o=>[o.order_number,o.customer_name,o.customer_phone,o.order_status].some(v=>String(v||'').toLowerCase().includes(filter.toLowerCase())));
+ const input='w-full rounded-lg border border-white/20 bg-[#121216] px-3 py-2 text-sm text-white';
+ const btn='rounded-lg bg-[#D4A843] px-4 py-2 text-sm font-bold text-[#101014] disabled:opacity-50';
+ const label='block text-xs text-[#aaa] mb-1';
+ return <div className="min-h-screen bg-[#0B0B0D] text-[#F4F3EF] p-5 md:p-10">
+ <div className="max-w-7xl mx-auto">
+ <header className="flex justify-between items-center border-b border-white/10 pb-5 mb-8">
+ <div><div className="text-xs uppercase tracking-widest text-[#D4A843]">MedalloClub</div><h1 className="text-2xl font-bold">Administración de pedidos</h1></div>
+ <div className="flex gap-3"><a className="text-sm text-[#D4A843]" href="#inicio">Volver a la tienda</a>{token&&<button className="text-sm underline" onClick={()=>{signOutAdmin();setToken(null);setActive(null);setOrders([]);}}>Salir</button>}</div>
+ </header>
+ {!token ? <form onSubmit={login} className="mx-auto max-w-sm space-y-4 border border-white/10 rounded-xl p-6">
+ <h2 className="font-bold">Acceso exclusivo administradores</h2>
+ <div><label className={label}>Correo electrónico</label><input className={input} type="email" required autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)}/></div>
+ <div><label className={label}>Contraseña</label><input className={input} type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></div>
+ <button disabled={loading} className={btn}>Entrar</button>
+ </form>:<>
+ <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+ {[['Pedidos',orders.length],['Pago pendiente',orders.filter(o=>o.payment_status==='pendiente').length],['Por despachar',orders.filter(o=>o.order_status!=='entregado'&&o.order_status!=='cancelado').length],['Ventas registradas',fmt(orders.reduce((n,o)=>n+Number(o.total_amount||0),0))]].map(([key,value])=><div key={key} className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><div className="text-xs text-[#aaa]">{key}</div><div className="font-bold text-xl mt-2">{value}</div></div>)}
+ </div>
+ <div className="flex gap-3 mb-5"><input className={input} placeholder="Buscar pedido, cliente o estado" value={filter} onChange={e=>setFilter(e.target.value)}/><button className={btn} onClick={()=>void load()} disabled={loading}>Actualizar</button></div>
+ <div className="overflow-auto rounded-xl border border-white/10"><table className="w-full text-sm text-left"><thead className="bg-white/5 text-[#aaa]"><tr>{['Pedido','Cliente','Fecha','Total','Pedido','Pago','Acción'].map(x=><th key={x} className="p-3">{x}</th>)}</tr></thead><tbody>{shown.map(o=><tr key={o.id} className="border-t border-white/10"><td className="p-3">MC-{o.order_number}</td><td className="p-3">{o.customer_name}</td><td className="p-3">{new Date(o.created_at).toLocaleDateString('es-CO')}</td><td className="p-3">{fmt(o.total_amount)}</td><td className="p-3">{o.order_status}</td><td className="p-3">{o.payment_status}</td><td className="p-3"><button className="text-[#D4A843] underline" onClick={()=>void select(o)}>Gestionar</button></td></tr>)}</tbody></table>{shown.length===0&&<p className="text-center p-8 text-[#aaa]">No hay pedidos para mostrar.</p>}</div>
+ {active&&<section className="mt-7 rounded-xl border border-[#D4A843]/40 bg-white/[0.03] p-5 space-y-5">
+ <div className="flex justify-between"><h2 className="text-xl font-bold">Pedido MC-{active.order_number} — {active.customer_name}</h2><button onClick={()=>setActive(null)}>✕</button></div>
+ <p className="text-sm text-[#bbb]">{active.customer_phone} · {active.customer_email} · {active.delivery_address}, {active.delivery_city}</p>
+ <div className="grid md:grid-cols-3 gap-4">
+ <div><label className={label}>Estado del pedido</label><select className={input} value={active.order_status} onChange={e=>void update({order_status:e.target.value})}>{orderStates.map(s=><option key={s}>{s}</option>)}</select></div>
+ <div><label className={label}>Estado del pago</label><select className={input} value={active.payment_status} onChange={e=>void update({payment_status:e.target.value})}>{paymentStates.map(s=><option key={s}>{s}</option>)}</select></div>
+ <div><label className={label}>Notas internas</label><textarea className={input} value={notes} onChange={e=>setNotes(e.target.value)}/><button className="text-sm text-[#D4A843] mt-2" onClick={()=>void update({admin_notes:notes})}>Guardar notas</button></div>
+ </div>
+ <div className="grid md:grid-cols-2 gap-7">
+ <div><h3 className="font-semibold mb-2">Pagos</h3>{payments.map(p=><p className="text-sm mb-2" key={p.id}>{fmt(p.amount)} · {p.method} · {p.status} · {p.transaction_reference}</p>)}
+ <form onSubmit={addPayment} className="space-y-2"><input className={input} required placeholder="Método" value={paymentMethod} onChange={e=>setPaymentMethod(e.target.value)}/><input className={input} required type="number" min="1" placeholder="Valor recibido" value={paymentAmount} onChange={e=>setPaymentAmount(e.target.value)}/><input className={input} placeholder="Referencia del pago" value={paymentReference} onChange={e=>setPaymentReference(e.target.value)}/><button className={btn}>Registrar pago confirmado</button></form></div>
+ <div><h3 className="font-semibold mb-2">Despachos</h3>{shipments.map(s=><p key={s.id} className="text-sm mb-2">{s.carrier} · {s.tracking_number} · {s.shipping_status}</p>)}
+ <form onSubmit={addShipment} className="space-y-2"><input className={input} required placeholder="Transportadora" value={carrier} onChange={e=>setCarrier(e.target.value)}/><input className={input} placeholder="Número de guía" value={tracking} onChange={e=>setTracking(e.target.value)}/><select className={input} value={shippingState} onChange={e=>setShippingState(e.target.value)}>{shippingStates.map(s=><option key={s}>{s}</option>)}</select><button className={btn}>Registrar despacho</button></form></div>
+ </div>
+ </section>}
+ </>}
+ {error&&<p className="mt-5 rounded border border-red-500/40 p-3 text-sm text-red-300" role="alert">{error}</p>}
+ </div></div>;
+}
