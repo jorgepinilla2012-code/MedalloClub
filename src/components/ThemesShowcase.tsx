@@ -9,16 +9,16 @@ interface ThemesShowcaseProps {
 
 export const ThemesShowcase: React.FC<ThemesShowcaseProps> = ({ onSelectTheme }) => {
   return (
-    <section id="disenos" className="border-t border-white/[0.08] bg-[#0E0E11]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 lg:py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <section id="disenos" className="bg-[#0B0B0D]">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-white/[0.08]">
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-[#D4A843] mb-2">
               Líneas creativas
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F4F3EF]">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F4F3EF]">
               Explora por diseño y temática
-            </h2>
+            </h1>
           </div>
           <p className="text-sm text-[#9E9C96] max-w-md">
             Cada colección comparte nuestra base de confección en gorras snapback con bordado 3D, ribete dorado, pin metálico, busos 420g y camisetas 240g.

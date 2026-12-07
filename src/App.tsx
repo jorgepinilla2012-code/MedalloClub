@@ -2,19 +2,24 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { HeroSection } from './components/HeroSection';
-import { OrdersModal } from './components/OrdersModal';
+import { OrdersPage } from './components/OrdersPage';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
 import { ThemesShowcase } from './components/ThemesShowcase';
 import { TopBar } from './components/TopBar';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
-import { PRODUCTS } from './data/catalog';
+import {
+  PHOTO_BARRIOS_LINEUP,
+  PHOTO_POKER_LINEUP,
+  PRODUCTS,
+} from './data/catalog';
 import { buildWhatsAppUrl, SELLER_WHATSAPP_DISPLAY } from './data/colombia';
 import {
   CartItem,
   ColorOption,
   DesignTheme,
   OrderRecord,
+  PageRoute,
   Product,
   ProductCategory,
 } from './types';
@@ -25,7 +30,31 @@ const STORAGE_ORDERS_KEY = 'medallo_club_orders_v1';
 type CategoryFilter = 'todos' | ProductCategory;
 type ThemeFilter = 'todos' | DesignTheme;
 
+const HASH_TO_PAGE: Record<string, PageRoute> = {
+  '#inicio': 'inicio',
+  '#catalogo': 'catalogo',
+  '#disenos': 'disenos',
+  '#disenos-poker': 'diseno-poker',
+  '#disenos-barrios': 'diseno-barrios',
+  '#pedidos': 'pedidos',
+};
+
+const PAGE_TO_HASH: Record<PageRoute, string> = {
+  inicio: '#inicio',
+  catalogo: '#catalogo',
+  disenos: '#disenos',
+  'diseno-poker': '#disenos-poker',
+  'diseno-barrios': '#disenos-barrios',
+  pedidos: '#pedidos',
+};
+
+function getInitialPage(): PageRoute {
+  const hash = window.location.hash;
+  return HASH_TO_PAGE[hash] || 'inicio';
+}
+
 export default function App() {
+  const [currentPage, setCurrentPage] = useState<PageRoute>(getInitialPage);
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('todos');
   const [themeFilter, setThemeFilter] = useState<ThemeFilter>('todos');
   const [onlyLatest, setOnlyLatest] = useState<boolean>(false);
@@ -37,7 +66,6 @@ export default function App() {
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [isOrdersOpen, setIsOrdersOpen] = useState(false);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
@@ -60,6 +88,16 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    const onHashChange = () => {
+      const target = HASH_TO_PAGE[window.location.hash] || 'inicio';
+      setCurrentPage(target);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
     try {
       localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
     } catch {
@@ -75,6 +113,23 @@ export default function App() {
     }
   }, [orders]);
 
+  const navigateTo = (page: PageRoute) => {
+    setCurrentPage(page);
+    const nextHash = PAGE_TO_HASH[page];
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
+    if (page === 'catalogo') {
+      setThemeFilter('todos');
+      setCategoryFilter('todos');
+      setOnlyLatest(false);
+    }
+    if (page === 'diseno-poker' || page === 'diseno-barrios') {
+      setCategoryFilter('todos');
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     window.setTimeout(() => {
@@ -82,7 +137,7 @@ export default function App() {
     }, 2600);
   };
 
-  const filteredProducts = useMemo(() => {
+  const filteredCatalogProducts = useMemo(() => {
     return PRODUCTS.filter((product) => {
       if (categoryFilter !== 'todos' && product.category !== categoryFilter) {
         return false;
@@ -96,6 +151,26 @@ export default function App() {
       return true;
     });
   }, [categoryFilter, themeFilter, onlyLatest]);
+
+  const pokerProducts = useMemo(
+    () =>
+      PRODUCTS.filter(
+        (p) =>
+          p.theme === 'poker' &&
+          (categoryFilter === 'todos' || p.category === categoryFilter)
+      ),
+    [categoryFilter]
+  );
+
+  const barriosProducts = useMemo(
+    () =>
+      PRODUCTS.filter(
+        (p) =>
+          p.theme === 'barrios' &&
+          (categoryFilter === 'todos' || p.category === categoryFilter)
+      ),
+    [categoryFilter]
+  );
 
   const totalCartCount = useMemo(
     () => cart.reduce((acc, item) => acc + item.quantity, 0),
@@ -147,7 +222,6 @@ export default function App() {
   };
 
   const handleQuickAdd = (product: Product, color: ColorOption) => {
-    // If product has multiple garment sizes (Buso / Camiseta), open detail modal so user picks S/M/L/XL
     if (product.sizes.length > 1) {
       setSelectedProduct({ product, color });
       return;
@@ -190,149 +264,196 @@ export default function App() {
     showToast(`Comprobante registrado para ${orderNumber}`);
   };
 
-  const scrollToCatalogWithTheme = (theme: ThemeFilter) => {
-    setThemeFilter(theme);
-    setCategoryFilter('todos');
-    setOnlyLatest(false);
-    const el = document.getElementById('catalogo');
-    el?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const renderCategoryFilters = () => (
+    <div
+      className="flex items-center gap-1 p-1 bg-[#141418] border border-white/[0.08] rounded-lg overflow-x-auto max-w-full"
+      role="group"
+      aria-label="Filtrar por tipo de producto"
+    >
+      {(
+        [
+          { id: 'todos', label: 'Todos' },
+          { id: 'gorra', label: 'Gorras' },
+          { id: 'buso', label: 'Busos' },
+          { id: 'camiseta', label: 'Camisetas' },
+        ] as const
+      ).map((tab) => {
+        const active = categoryFilter === tab.id;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setCategoryFilter(tab.id)}
+            className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              active
+                ? 'bg-[#D4A843] text-[#0B0B0D]'
+                : 'text-[#A3A098] hover:text-[#F4F3EF]'
+            }`}
+          >
+            {tab.label}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0B0B0D] text-[#F4F3EF]">
       <TopBar
+        currentPage={currentPage}
         cartCount={totalCartCount}
         ordersCount={orders.length}
+        onNavigate={navigateTo}
         onOpenCart={() => setIsCartOpen(true)}
-        onOpenOrders={() => setIsOrdersOpen(true)}
       />
 
       <main className="flex-1">
-        <HeroSection
-          onExplorePoker={() => {
-            setThemeFilter('todos');
-            setCategoryFilter('todos');
-            setOnlyLatest(true);
-            document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
-          }}
-          onExploreBarrios={() => scrollToCatalogWithTheme('barrios')}
-        />
+        {/* PAGE 1: INICIO (Solo la carátula) */}
+        {currentPage === 'inicio' && (
+          <HeroSection
+            onExplorePoker={() => navigateTo('catalogo')}
+            onExploreBarrios={() => navigateTo('diseno-barrios')}
+          />
+        )}
 
-        {/* Catalog Section: Latest Drops + Filters by Product Type & Design Theme */}
-        <section id="catalogo" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 lg:py-16">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-[#D4A843] mb-2">
-                {onlyLatest ? 'Últimos lanzamientos' : 'Catálogo oficial'}
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F4F3EF]">
-                Productos y Diseños
-              </h2>
-            </div>
-
-            {/* Interactive Segmented Filters (+2pt larger text with gold surface) */}
-            <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3">
-              {/* Product Category Filter */}
-              <div
-                className="flex items-center gap-1 p-1 bg-[#D4A843] border border-[#B38928] rounded-lg overflow-x-auto max-w-full"
-                role="group"
-                aria-label="Filtrar por tipo de producto"
-              >
-                {(
-                  [
-                    { id: 'todos', label: 'Todos' },
-                    { id: 'gorra', label: 'Gorras' },
-                    { id: 'buso', label: 'Busos' },
-                    { id: 'camiseta', label: 'Camisetas' },
-                  ] as const
-                ).map((tab) => {
-                  const active = categoryFilter === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setCategoryFilter(tab.id)}
-                      className={`px-3.5 py-1.5 text-[15px] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        active
-                          ? 'bg-[#0B0B0D] text-[#D4A843]'
-                          : 'text-[#0B0B0D]/85 hover:text-[#0B0B0D] hover:bg-black/10'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
+        {/* PAGE 2: CATÁLOGO */}
+        {currentPage === 'catalogo' && (
+          <section id="catalogo" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 pb-6 border-b border-white/[0.08]">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wider text-[#D4A843] mb-2">
+                  {onlyLatest ? 'Últimos lanzamientos' : 'Catálogo oficial'}
+                </p>
+                <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F4F3EF]">
+                  Productos y Diseños
+                </h1>
               </div>
 
-              {/* Design Theme Filter */}
-              <div
-                className="flex items-center gap-1 p-1 bg-[#D4A843] border border-[#B38928] rounded-lg overflow-x-auto max-w-full"
-                role="group"
-                aria-label="Filtrar por diseño"
-              >
-                {(
-                  [
-                    { id: 'todos', label: 'Todos los diseños' },
-                    { id: 'poker', label: 'Poker Medellín' },
-                    { id: 'barrios', label: 'Barrios de Medellín' },
-                  ] as const
-                ).map((tab) => {
-                  const active = themeFilter === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setThemeFilter(tab.id)}
-                      className={`px-3.5 py-1.5 text-[15px] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        active
-                          ? 'bg-[#0B0B0D] text-[#D4A843]'
-                          : 'text-[#0B0B0D]/85 hover:text-[#0B0B0D] hover:bg-black/10'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
+              {/* Original Dark-Surface Interactive Filters */}
+              <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3">
+                {renderCategoryFilters()}
+
+                <div
+                  className="flex items-center gap-1 p-1 bg-[#141418] border border-white/[0.08] rounded-lg overflow-x-auto max-w-full"
+                  role="group"
+                  aria-label="Filtrar por diseño"
+                >
+                  {(
+                    [
+                      { id: 'todos', label: 'Todos los diseños' },
+                      { id: 'poker', label: 'Poker Medellín' },
+                      { id: 'barrios', label: 'Barrios de Medellín' },
+                    ] as const
+                  ).map((tab) => {
+                    const active = themeFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setThemeFilter(tab.id)}
+                        className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-[#F4F3EF] text-[#0B0B0D]'
+                            : 'text-[#A3A098] hover:text-[#F4F3EF]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setOnlyLatest((v) => !v)}
+                  aria-pressed={onlyLatest}
+                  className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    onlyLatest
+                      ? 'border-[#D4A843] bg-[#D4A843]/15 text-[#D4A843]'
+                      : 'border-white/[0.1] bg-[#141418] text-[#A3A098] hover:text-[#F4F3EF]'
+                  }`}
+                >
+                  Solo últimos lanzamientos
+                </button>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setOnlyLatest((v) => !v)}
-                aria-pressed={onlyLatest}
-                className={`px-4 py-2 text-[15px] font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  onlyLatest
-                    ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#D4A843] ring-1 ring-[#D4A843]'
-                    : 'border-[#B38928] bg-[#D4A843] text-[#0B0B0D] hover:bg-[#E0B755]'
-                }`}
-              >
-                Solo últimos lanzamientos
-              </button>
             </div>
-          </div>
 
-          {filteredProducts.length === 0 ? (
-            <div className="p-12 rounded-xl bg-[#141418] border border-white/[0.08] text-center">
-              <p className="font-display text-2xl font-bold text-[#F4F3EF] mb-2">
-                Sin coincidencias en este filtro
-              </p>
-              <p className="text-sm text-[#9E9C96] mb-5">
-                Prueba limpiando los filtros para explorar toda la colección de gorras, busos y camisetas.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setCategoryFilter('todos');
-                  setThemeFilter('todos');
-                  setOnlyLatest(false);
-                }}
-                className="px-5 py-2.5 text-xs font-semibold text-[#0B0B0D] bg-[#D4A843] rounded-lg cursor-pointer"
-              >
-                Mostrar todo el catálogo
-              </button>
+            {filteredCatalogProducts.length === 0 ? (
+              <div className="p-12 rounded-xl bg-[#141418] border border-white/[0.08] text-center">
+                <p className="font-display text-2xl font-bold text-[#F4F3EF] mb-2">
+                  Sin coincidencias en este filtro
+                </p>
+                <p className="text-sm text-[#9E9C96] mb-5">
+                  Prueba limpiando los filtros para explorar toda la colección de gorras, busos y camisetas.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategoryFilter('todos');
+                    setThemeFilter('todos');
+                    setOnlyLatest(false);
+                  }}
+                  className="px-5 py-2.5 text-xs font-semibold text-[#0B0B0D] bg-[#D4A843] rounded-lg cursor-pointer"
+                >
+                  Mostrar todo el catálogo
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredCatalogProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onSelectProduct={(prod, color) =>
+                      setSelectedProduct({ product: prod, color })
+                    }
+                    onQuickAdd={handleQuickAdd}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* PAGE 3: DISEÑOS (Vista general de temáticas) */}
+        {currentPage === 'disenos' && (
+          <ThemesShowcase
+            onSelectTheme={(theme) =>
+              navigateTo(theme === 'poker' ? 'diseno-poker' : 'diseno-barrios')
+            }
+          />
+        )}
+
+        {/* PAGE 4: DISEÑO POKER MEDELLÍN (Página independiente) */}
+        {currentPage === 'diseno-poker' && (
+          <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 pb-8 border-b border-white/[0.08]">
+              <div className="lg:col-span-6">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#D4A843] mb-2">
+                  Colección Poker Medellín
+                </p>
+                <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#F4F3EF] leading-tight mb-4">
+                  Piensa. Juega. Gana.
+                </h1>
+                <p className="text-sm sm:text-base text-[#B4B0A8] leading-relaxed mb-6">
+                  Edición de lujo con bordado 3D frontal y lateral, pin metálico de ficha de póker y ribete dorado en visera. Disponible en 6 combinaciones de color en gorras, además de busos 420g y camisetas oversize 240g.
+                </p>
+                {renderCategoryFilters()}
+              </div>
+              <div className="lg:col-span-6">
+                <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/[0.08] bg-[#141418]">
+                  <img
+                    src={PHOTO_POKER_LINEUP}
+                    alt="Colección completa de 6 colores Poker Medellín"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
             </div>
-          ) : (
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredProducts.map((product) => (
+              {pokerProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
@@ -343,10 +464,60 @@ export default function App() {
                 />
               ))}
             </div>
-          )}
-        </section>
+          </section>
+        )}
 
-        <ThemesShowcase onSelectTheme={(theme) => scrollToCatalogWithTheme(theme)} />
+        {/* PAGE 5: DISEÑO BARRIOS DE MEDELLÍN (Página independiente) */}
+        {currentPage === 'diseno-barrios' && (
+          <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 pb-8 border-b border-white/[0.08]">
+              <div className="lg:col-span-6">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#D4A843] mb-2">
+                  Colección Barrios de Medellín
+                </p>
+                <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#F4F3EF] leading-tight mb-4">
+                  Orgullo. Identidad. Medellín.
+                </h1>
+                <p className="text-sm sm:text-base text-[#B4B0A8] leading-relaxed mb-6">
+                  Homenaje a los barrios y comunas emblemáticas del Valle de Aburrá: El Poblado, Laureles, Comuna 13 y Envigado sobre nuestra horma premium con bordado 3D dorado, pin metálico y ribete en la visera.
+                </p>
+                {renderCategoryFilters()}
+              </div>
+              <div className="lg:col-span-6">
+                <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/[0.08] bg-[#141418]">
+                  <img
+                    src={PHOTO_BARRIOS_LINEUP}
+                    alt="Colección Barrios de Medellín: El Poblado, Laureles, Comuna 13, Envigado, Belén y Aranjuez"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {barriosProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onSelectProduct={(prod, color) =>
+                    setSelectedProduct({ product: prod, color })
+                  }
+                  onQuickAdd={handleQuickAdd}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* PAGE 6: MIS PEDIDOS (Página independiente) */}
+        {currentPage === 'pedidos' && (
+          <OrdersPage
+            orders={orders}
+            onAttachReference={handleAttachReference}
+            onGoCatalog={() => navigateTo('catalogo')}
+          />
+        )}
       </main>
 
       {/* Clean Quiet Footer */}
@@ -362,18 +533,30 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-xs text-[#A3A098]">
-            <a href="#inicio" className="hover:text-[#F4F3EF] transition-colors">
-              Inicio
-            </a>
-            <a href="#catalogo" className="hover:text-[#F4F3EF] transition-colors">
-              Catálogo
-            </a>
-            <a href="#disenos" className="hover:text-[#F4F3EF] transition-colors">
-              Diseños
-            </a>
             <button
               type="button"
-              onClick={() => setIsOrdersOpen(true)}
+              onClick={() => navigateTo('inicio')}
+              className="hover:text-[#F4F3EF] transition-colors cursor-pointer"
+            >
+              Inicio
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo('catalogo')}
+              className="hover:text-[#F4F3EF] transition-colors cursor-pointer"
+            >
+              Catálogo
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo('disenos')}
+              className="hover:text-[#F4F3EF] transition-colors cursor-pointer"
+            >
+              Diseños
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo('pedidos')}
               className="hover:text-[#F4F3EF] transition-colors cursor-pointer"
             >
               Mis Pedidos ({orders.length})
@@ -416,13 +599,6 @@ export default function App() {
         items={cart}
         onClose={() => setIsCheckoutOpen(false)}
         onOrderCreated={handleOrderCreated}
-      />
-
-      <OrdersModal
-        isOpen={isOrdersOpen}
-        orders={orders}
-        onClose={() => setIsOrdersOpen(false)}
-        onAttachReference={handleAttachReference}
       />
 
       {/* Round Direct Seller WhatsApp Action Button */}

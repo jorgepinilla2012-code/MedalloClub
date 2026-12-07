@@ -1,5 +1,12 @@
 export type ProductCategory = 'gorra' | 'buso' | 'camiseta';
 export type DesignTheme = 'poker' | 'barrios';
+export type PageRoute =
+  | 'inicio'
+  | 'catalogo'
+  | 'disenos'
+  | 'diseno-poker'
+  | 'diseno-barrios'
+  | 'pedidos';
 
 export interface ColorOption {
   id: string;

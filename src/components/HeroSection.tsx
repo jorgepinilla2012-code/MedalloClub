@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDownRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PHOTO_POKER_HERO } from '../data/catalog';
 
 interface HeroSectionProps {
@@ -12,8 +12,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreBarrios,
 }) => {
   return (
-    <section id="inicio" className="border-b border-white/[0.08]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-12 lg:pt-12 lg:pb-14">
+    <section id="inicio">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-12 lg:pt-12 lg:pb-16">
         {/* 2-Column Balanced Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center py-2 lg:py-6">
@@ -24,7 +24,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               Gorras, busos y camisetas con carácter propio.
             </h1>
             <p className="text-base leading-relaxed text-[#B4B0A8] max-w-xl mb-8">
-              Iniciamos con nuestra edición de lujo <strong className="text-[#F4F3EF] font-semibold">Poker Medellín</strong> en bordado 3D de alta definición y abrimos reservas para los primeros diseños de <strong className="text-[#F4F3EF] font-semibold">Barrios de Medellín</strong>. Pago seguro por consignación y envíos a todo el país.
+              Iniciamos con nuestra edición de lujo <strong className="text-[#F4F3EF] font-semibold">Poker Medellín</strong> en bordado 3D de alta definición y abrimos reservas para los diseños de <strong className="text-[#F4F3EF] font-semibold">Barrios de Medellín</strong>. Pago seguro por consignación y envíos a todo el país.
             </p>
 
             <div className="flex flex-wrap items-center gap-5">
@@ -33,8 +33,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onExplorePoker}
                 className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-[#0B0B0D] bg-[#D4A843] hover:bg-[#E0B755] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F3EF]"
               >
-                <span>Ver últimos lanzamientos</span>
-                <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Entrar al catálogo</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
 
               <button
@@ -55,14 +55,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/85 via-black/45 to-transparent">
-                <p className="text-xs text-[#D4A843] font-medium">
-                  Edición Insignia · Negro / Dorado
-                </p>
-                <p className="text-sm text-[#F4F3EF] font-medium mt-0.5">
-                  Bordado 3D frontal y lateral · Pin metálico · Broche snapback
-                </p>
-              </div>
             </div>
           </div>
         </div>
