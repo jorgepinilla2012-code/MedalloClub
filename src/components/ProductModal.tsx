@@ -46,11 +46,14 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
   if (!product || !selectedColor) return null;
 
+  const selectedColorPhoto =
+    product.colorImages?.[selectedColor.id] || product.realPhoto;
+
   const activePhoto =
     viewMode === 'lineup' && product.lineupPhoto
       ? product.lineupPhoto
-      : viewMode === 'photo' && product.realPhoto
-      ? product.realPhoto
+      : viewMode === 'photo' && selectedColorPhoto
+      ? selectedColorPhoto
       : undefined;
 
   return (
@@ -91,7 +94,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
             {/* View Switcher when real photos exist */}
             <div className="flex flex-wrap items-center gap-2">
-              {product.realPhoto && (
+              {selectedColorPhoto && (
                 <button
                   type="button"
                   onClick={() => setViewMode('photo')}
@@ -101,10 +104,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       : 'bg-white/[0.06] text-[#B4B0A8] hover:text-[#F4F3EF]'
                   }`}
                 >
-                  Fotografía real
+                  {product.colorImages ? `Color: ${selectedColor.name}` : 'Foto del diseño'}
                 </button>
               )}
-              {product.lineupPhoto && (
+              {product.lineupPhoto ? (
                 <button
                   type="button"
                   onClick={() => setViewMode('lineup')}
@@ -114,20 +117,21 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       : 'bg-white/[0.06] text-[#B4B0A8] hover:text-[#F4F3EF]'
                   }`}
                 >
-                  Carta de 6 colores
+                  Ver todos los colores
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setViewMode('studio')}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                    viewMode === 'studio'
+                      ? 'bg-[#D4A843] text-[#0B0B0D]'
+                      : 'bg-white/[0.06] text-[#B4B0A8] hover:text-[#F4F3EF]'
+                  }`}
+                >
+                  Vista previa de color
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => setViewMode('studio')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
-                  viewMode === 'studio'
-                    ? 'bg-[#D4A843] text-[#0B0B0D]'
-                    : 'bg-white/[0.06] text-[#B4B0A8] hover:text-[#F4F3EF]'
-                }`}
-              >
-                Vista color ({selectedColor.name})
-              </button>
             </div>
 
             <div className="pt-2 border-t border-white/[0.06]">
@@ -175,7 +179,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <span className="text-[#F4F3EF] font-medium">{selectedColor.name}</span>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
-                {product.colors.map((color, idx) => {
+                {product.colors.map((color) => {
                   const isActive = selectedColor.id === color.id;
                   return (
                     <button
@@ -183,10 +187,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       type="button"
                       onClick={() => {
                         setSelectedColor(color);
-                        if (product.realPhoto && idx === 0 && product.id === 'gorra-poker-clasica') {
+                        if (product.colorImages) {
                           setViewMode('photo');
-                        } else {
-                          setViewMode('studio');
                         }
                       }}
                       className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-lg border transition-colors cursor-pointer ${

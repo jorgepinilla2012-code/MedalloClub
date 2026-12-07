@@ -22,18 +22,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onQuickAdd,
 }) => {
   const [selectedColor, setSelectedColor] = useState<ColorOption>(product.colors[0]);
-  const [useStudioColor, setUseStudioColor] = useState(false);
 
-  const handleColorClick = (e: React.MouseEvent, color: ColorOption, index: number) => {
+  const activePhoto =
+    product.colorImages?.[selectedColor.id] || product.realPhoto;
+
+  const handleColorClick = (e: React.MouseEvent, color: ColorOption) => {
     e.stopPropagation();
     setSelectedColor(color);
-    // For the flagship hero cap, index 0 shows the real black photo; selecting other swatches renders the interactive color preview
-    setUseStudioColor(Boolean(product.realPhoto && index !== 0));
   };
 
   return (
     <article className="group flex flex-col bg-[#141418] border border-white/[0.08] rounded-xl overflow-hidden transition-transform duration-150 hover:-translate-y-0.5 hover:border-white/[0.16]">
-      {/* 4:3 Visual Container */}
+      {/* 4:3 Single-Product Visual Container */}
       <div
         role="button"
         tabIndex={0}
@@ -52,8 +52,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           color={selectedColor}
           emblemText={product.emblemText}
           emblemSubtext={product.emblemSubtext}
-          realPhoto={product.realPhoto}
-          preferStudioVector={useStudioColor}
+          realPhoto={activePhoto}
+          preferStudioVector={!activePhoto}
         />
       </div>
 
@@ -85,9 +85,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </p>
 
         {/* Colorway selector */}
-        <div className="flex items-center justify-between gap-3 mb-4 pt-3 border-t border-white/[0.06]">
-          <div className="flex items-center gap-2" role="group" aria-label={`Colores de ${product.shortTitle}`}>
-            {product.colors.map((color, idx) => {
+        <div className="flex items-center justify-between gap-2 mb-4 pt-3 border-t border-white/[0.06]">
+          <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label={`Colores de ${product.shortTitle}`}>
+            {product.colors.map((color) => {
               const active = selectedColor.id === color.id;
               return (
                 <button
@@ -96,7 +96,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   title={color.name}
                   aria-label={`Color ${color.name}`}
                   aria-pressed={active}
-                  onClick={(e) => handleColorClick(e, color, idx)}
+                  onClick={(e) => handleColorClick(e, color)}
                   className={`w-5 h-5 rounded-full border transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A843] ${
                     active ? 'border-[#D4A843] scale-110 ring-1 ring-[#D4A843]' : 'border-white/25 hover:scale-105'
                   }`}
@@ -105,7 +105,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               );
             })}
           </div>
-          <span className="text-xs text-[#9E9C96] truncate">{selectedColor.name}</span>
+          <span className="text-xs text-[#9E9C96] truncate max-w-[130px]">{selectedColor.name}</span>
         </div>
 
         {/* Price + Actions */}

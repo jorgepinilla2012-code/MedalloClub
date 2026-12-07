@@ -1,12 +1,6 @@
 export type ProductCategory = 'gorra' | 'buso' | 'camiseta';
 export type DesignTheme = 'poker' | 'barrios';
-export type PageRoute =
-  | 'inicio'
-  | 'catalogo'
-  | 'disenos'
-  | 'diseno-poker'
-  | 'diseno-barrios'
-  | 'pedidos';
+export type PageRoute = 'inicio' | 'catalogo' | 'pedidos';
 
 export interface ColorOption {
   id: string;
@@ -36,6 +30,7 @@ export interface Product {
   backText: string;
   realPhoto?: string;
   lineupPhoto?: string;
+  colorImages?: Record<string, string>;
   fitNote: string;
 }
 

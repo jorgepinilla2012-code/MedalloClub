@@ -5,14 +5,9 @@ import { HeroSection } from './components/HeroSection';
 import { OrdersPage } from './components/OrdersPage';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
-import { ThemesShowcase } from './components/ThemesShowcase';
 import { TopBar } from './components/TopBar';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
-import {
-  PHOTO_BARRIOS_LINEUP,
-  PHOTO_POKER_LINEUP,
-  PRODUCTS,
-} from './data/catalog';
+import { PRODUCTS } from './data/catalog';
 import { buildWhatsAppUrl, SELLER_WHATSAPP_DISPLAY } from './data/colombia';
 import {
   CartItem,
@@ -33,18 +28,12 @@ type ThemeFilter = 'todos' | DesignTheme;
 const HASH_TO_PAGE: Record<string, PageRoute> = {
   '#inicio': 'inicio',
   '#catalogo': 'catalogo',
-  '#disenos': 'disenos',
-  '#disenos-poker': 'diseno-poker',
-  '#disenos-barrios': 'diseno-barrios',
   '#pedidos': 'pedidos',
 };
 
 const PAGE_TO_HASH: Record<PageRoute, string> = {
   inicio: '#inicio',
   catalogo: '#catalogo',
-  disenos: '#disenos',
-  'diseno-poker': '#disenos-poker',
-  'diseno-barrios': '#disenos-barrios',
   pedidos: '#pedidos',
 };
 
@@ -113,19 +102,16 @@ export default function App() {
     }
   }, [orders]);
 
-  const navigateTo = (page: PageRoute) => {
+  const navigateTo = (page: PageRoute, initialTheme: ThemeFilter = 'todos') => {
     setCurrentPage(page);
     const nextHash = PAGE_TO_HASH[page];
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
     if (page === 'catalogo') {
-      setThemeFilter('todos');
+      setThemeFilter(initialTheme);
       setCategoryFilter('todos');
       setOnlyLatest(false);
-    }
-    if (page === 'diseno-poker' || page === 'diseno-barrios') {
-      setCategoryFilter('todos');
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -152,26 +138,6 @@ export default function App() {
     });
   }, [categoryFilter, themeFilter, onlyLatest]);
 
-  const pokerProducts = useMemo(
-    () =>
-      PRODUCTS.filter(
-        (p) =>
-          p.theme === 'poker' &&
-          (categoryFilter === 'todos' || p.category === categoryFilter)
-      ),
-    [categoryFilter]
-  );
-
-  const barriosProducts = useMemo(
-    () =>
-      PRODUCTS.filter(
-        (p) =>
-          p.theme === 'barrios' &&
-          (categoryFilter === 'todos' || p.category === categoryFilter)
-      ),
-    [categoryFilter]
-  );
-
   const totalCartCount = useMemo(
     () => cart.reduce((acc, item) => acc + item.quantity, 0),
     [cart]
@@ -185,9 +151,7 @@ export default function App() {
   ) => {
     const key = `${product.id}__${color.id}__${size}`;
     const usePhoto =
-      product.realPhoto && color.id === product.colors[0].id
-        ? product.realPhoto
-        : undefined;
+      product.colorImages?.[color.id] || product.realPhoto;
 
     setCart((prev) => {
       const existing = prev.find((item) => item.key === key);
@@ -297,6 +261,62 @@ export default function App() {
     </div>
   );
 
+  const renderGroupedProductSections = (items: Product[]) => {
+    const rawGroups: {
+      category: ProductCategory;
+      title: string;
+      subtitle: string;
+      list: Product[];
+    }[] = [
+      {
+        category: 'gorra',
+        title: '01. Gorras Snapback',
+        subtitle: 'Bordado 3D de alta definición, pin metálico y ribete en visera.',
+        list: items.filter((p) => p.category === 'gorra'),
+      },
+      {
+        category: 'buso',
+        title: '02. Busos Capota 420g',
+        subtitle: 'Algodón perchado Mónaco de alto gramaje con bordado frontal.',
+        list: items.filter((p) => p.category === 'buso'),
+      },
+      {
+        category: 'camiseta',
+        title: '03. Camisetas Oversize 240g',
+        subtitle: 'Algodón peinado pesado con cuello en rib ancho y horma boxy.',
+        list: items.filter((p) => p.category === 'camiseta'),
+      },
+    ];
+    const groups = rawGroups.filter((group) => group.list.length > 0);
+
+    return (
+      <div className="space-y-12">
+        {groups.map((group) => (
+          <div key={group.category}>
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5 pb-3 border-b border-white/[0.08]">
+              <h2 className="font-display text-2xl font-bold text-[#F4F3EF]">
+                {group.title}
+              </h2>
+              <p className="text-xs text-[#9E9C96]">{group.subtitle}</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {group.list.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onSelectProduct={(prod, color) =>
+                    setSelectedProduct({ product: prod, color })
+                  }
+                  onQuickAdd={handleQuickAdd}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#0B0B0D] text-[#F4F3EF]">
       <TopBar
@@ -311,8 +331,8 @@ export default function App() {
         {/* PAGE 1: INICIO (Solo la carátula) */}
         {currentPage === 'inicio' && (
           <HeroSection
-            onExplorePoker={() => navigateTo('catalogo')}
-            onExploreBarrios={() => navigateTo('diseno-barrios')}
+            onExplorePoker={() => navigateTo('catalogo', 'todos')}
+            onExploreBarrios={() => navigateTo('catalogo', 'barrios')}
           />
         )}
 
@@ -399,118 +419,12 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredCatalogProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onSelectProduct={(prod, color) =>
-                      setSelectedProduct({ product: prod, color })
-                    }
-                    onQuickAdd={handleQuickAdd}
-                  />
-                ))}
-              </div>
+              renderGroupedProductSections(filteredCatalogProducts)
             )}
           </section>
         )}
 
-        {/* PAGE 3: DISEÑOS (Vista general de temáticas) */}
-        {currentPage === 'disenos' && (
-          <ThemesShowcase
-            onSelectTheme={(theme) =>
-              navigateTo(theme === 'poker' ? 'diseno-poker' : 'diseno-barrios')
-            }
-          />
-        )}
-
-        {/* PAGE 4: DISEÑO POKER MEDELLÍN (Página independiente) */}
-        {currentPage === 'diseno-poker' && (
-          <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 pb-8 border-b border-white/[0.08]">
-              <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#D4A843] mb-2">
-                  Colección Poker Medellín
-                </p>
-                <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#F4F3EF] leading-tight mb-4">
-                  Piensa. Juega. Gana.
-                </h1>
-                <p className="text-sm sm:text-base text-[#B4B0A8] leading-relaxed mb-6">
-                  Edición de lujo con bordado 3D frontal y lateral, pin metálico de ficha de póker y ribete dorado en visera. Disponible en 6 combinaciones de color en gorras, además de busos 420g y camisetas oversize 240g.
-                </p>
-                {renderCategoryFilters()}
-              </div>
-              <div className="lg:col-span-6">
-                <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/[0.08] bg-[#141418]">
-                  <img
-                    src={PHOTO_POKER_LINEUP}
-                    alt="Colección completa de 6 colores Poker Medellín"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {pokerProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onSelectProduct={(prod, color) =>
-                    setSelectedProduct({ product: prod, color })
-                  }
-                  onQuickAdd={handleQuickAdd}
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* PAGE 5: DISEÑO BARRIOS DE MEDELLÍN (Página independiente) */}
-        {currentPage === 'diseno-barrios' && (
-          <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 pb-8 border-b border-white/[0.08]">
-              <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#D4A843] mb-2">
-                  Colección Barrios de Medellín
-                </p>
-                <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#F4F3EF] leading-tight mb-4">
-                  Orgullo. Identidad. Medellín.
-                </h1>
-                <p className="text-sm sm:text-base text-[#B4B0A8] leading-relaxed mb-6">
-                  Homenaje a los barrios y comunas emblemáticas del Valle de Aburrá: El Poblado, Laureles, Comuna 13 y Envigado sobre nuestra horma premium con bordado 3D dorado, pin metálico y ribete en la visera.
-                </p>
-                {renderCategoryFilters()}
-              </div>
-              <div className="lg:col-span-6">
-                <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/[0.08] bg-[#141418]">
-                  <img
-                    src={PHOTO_BARRIOS_LINEUP}
-                    alt="Colección Barrios de Medellín: El Poblado, Laureles, Comuna 13, Envigado, Belén y Aranjuez"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {barriosProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onSelectProduct={(prod, color) =>
-                    setSelectedProduct({ product: prod, color })
-                  }
-                  onQuickAdd={handleQuickAdd}
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* PAGE 6: MIS PEDIDOS (Página independiente) */}
+        {/* PAGE 3: MIS PEDIDOS (Página independiente) */}
         {currentPage === 'pedidos' && (
           <OrdersPage
             orders={orders}
@@ -546,13 +460,6 @@ export default function App() {
               className="hover:text-[#F4F3EF] transition-colors cursor-pointer"
             >
               Catálogo
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('disenos')}
-              className="hover:text-[#F4F3EF] transition-colors cursor-pointer"
-            >
-              Diseños
             </button>
             <button
               type="button"
