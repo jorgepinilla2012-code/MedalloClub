@@ -32,7 +32,11 @@ export function AdminOrdersPage() {
  const [carrier,setCarrier] = useState('');
  const [tracking,setTracking] = useState('');
  const [shippingState,setShippingState] = useState('pendiente');
- useEffect(() => { void restoreSession().then((t) => { if (t) setToken(t); }); }, []);
+ async function authorized(t: string) {
+  const profile = await supabaseRequest<{user_id:string}[]>('mc_admin_users?select=user_id&active=eq.true&role=eq.admin&limit=1',t);
+  return profile.length > 0;
+ }
+ useEffect(() => { void restoreSession().then(async (t) => { if (t && await authorized(t)) setToken(t); else signOutAdmin(); }).catch(() => { signOutAdmin(); setError('No se pudo validar la sesión administrativa.'); }); }, []);
  async function load(t = token) {
   if (!t) return;
   setLoading(true); setError('');
@@ -45,14 +49,13 @@ export function AdminOrdersPage() {
   e.preventDefault(); setLoading(true); setError('');
   try {
    const t = await signInAdmin(email,password);
-   const profile = await supabaseRequest<{user_id:string}[]>('mc_admin_users?select=user_id&limit=1',t);
-   if (!profile.length) { signOutAdmin(); throw new Error('Esta cuenta no tiene autorización administrativa.'); }
+   if (!(await authorized(t))) { signOutAdmin(); throw new Error('Esta cuenta no tiene autorización administrativa.'); }
    setToken(t); setPassword('');
-  } catch(e) { setError((e as Error).message); }
+  } catch(e) { signOutAdmin(); setError((e as Error).message); }
   finally { setLoading(false); }
  }
  async function select(o: Order) {
-  setActive(o); setNotes(o.admin_notes || '');
+  setActive(o); setNotes(o.admin_notes || ''); setPayments([]); setShipments([]);
   try {
    const [p,s] = await Promise.all([
     supabaseRequest<Payment[]>('mc_order_payments?select=*&order_id=eq.'+o.id,token!),
