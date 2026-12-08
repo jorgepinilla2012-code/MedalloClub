@@ -333,11 +333,15 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {/* PAGE 1: INICIO (Solo la carátula) */}
+        {/* PAGE 1: INICIO */}
         {currentPage === 'inicio' && (
           <HeroSection
-            onExplorePoker={() => navigateTo('catalogo', 'todos')}
+            onExploreCatalog={() => navigateTo('catalogo', 'todos')}
+            onExplorePoker={() => navigateTo('catalogo', 'poker')}
             onExploreBarrios={() => navigateTo('catalogo', 'barrios')}
+            onSelectProduct={(product) =>
+              setSelectedProduct({ product, color: product.colors[0] })
+            }
           />
         )}
 

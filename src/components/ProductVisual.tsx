@@ -9,6 +9,7 @@ interface ProductVisualProps {
   emblemSubtext: string;
   realPhoto?: string;
   preferStudioVector?: boolean;
+  imageFit?: 'cover' | 'contain';
   className?: string;
 }
 
@@ -20,6 +21,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   emblemSubtext,
   realPhoto,
   preferStudioVector = false,
+  imageFit = 'cover',
   className = '',
 }) => {
   // Show real photography when available and not overridden by interactive colorway preview
@@ -30,7 +32,11 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           src={realPhoto}
           alt={`${emblemText} ${emblemSubtext}`}
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className={`w-full h-full transition-transform duration-500 ${
+            imageFit === 'contain'
+              ? 'object-contain p-1'
+              : 'object-cover group-hover:scale-[1.03]'
+          }`}
         />
       </div>
     );

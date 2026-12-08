@@ -100,7 +100,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   className={`w-5 h-5 rounded-full border transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A843] ${
                     active ? 'border-[#D4A843] scale-110 ring-1 ring-[#D4A843]' : 'border-white/25 hover:scale-105'
                   }`}
-                  style={{ backgroundColor: color.primaryHex }}
+                  style={{
+                    background: `linear-gradient(135deg, ${color.primaryHex} 60%, ${color.accentHex} 60%)`,
+                  }}
                 />
               );
             })}

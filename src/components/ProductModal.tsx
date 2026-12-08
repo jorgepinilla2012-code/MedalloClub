@@ -80,7 +80,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12">
           {/* Sticky Gallery Left */}
           <div className="md:col-span-6 p-5 sm:p-6 bg-[#0F0F12] border-b md:border-b-0 md:border-r border-white/[0.08] flex flex-col gap-4">
-            <div className="aspect-[4/3] w-full rounded-xl overflow-hidden border border-white/[0.08] bg-[#141418]">
+            <div
+              className={`w-full rounded-xl overflow-hidden border border-white/[0.08] bg-[#141418] ${
+                viewMode === 'lineup' ? 'aspect-[3/4] max-h-[430px] mx-auto' : 'aspect-[4/3]'
+              }`}
+            >
               <ProductVisual
                 category={product.category}
                 theme={product.theme}
@@ -89,6 +93,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 emblemSubtext={product.emblemSubtext}
                 realPhoto={activePhoto}
                 preferStudioVector={viewMode === 'studio'}
+                imageFit={viewMode === 'lineup' ? 'contain' : 'cover'}
               />
             </div>
 
@@ -199,7 +204,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     >
                       <span
                         className="w-3.5 h-3.5 rounded-full border border-white/30"
-                        style={{ backgroundColor: color.primaryHex }}
+                        style={{
+                          background: `linear-gradient(135deg, ${color.primaryHex} 60%, ${color.accentHex} 60%)`,
+                        }}
                       />
                       <span>{color.name}</span>
                     </button>

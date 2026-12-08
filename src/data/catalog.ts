@@ -2,42 +2,28 @@ import { ColorOption, Product } from '../types';
 
 export const PHOTO_POKER_HERO =
   '/assets/aistudio/WhatsApp_Image_2026-12-07_at_2.52.33_PM__1__10992ed5.jpeg';
-export const PHOTO_POKER_LINEUP =
-  '/assets/aistudio/WhatsApp_Image_2026-12-07_at_2.52.33_PM_cc1b32e3.jpeg';
 
-export const PHOTO_BARRIO_POBLADO =
-  '/src/assets/images/gorra_barrio_el_poblado_1796673853845.jpg';
-export const PHOTO_LINEUP_POBLADO =
-  '/src/assets/images/lineup_barrio_el_poblado_1796676767690.jpg';
+// Nuevas hojas de colección Poker Medellín (2 estilos)
+export const SHEET_POKER_TRADICIONAL =
+  '/assets/aistudio/Gemini_Generated_Image_2r1r9x2r1r9x2r1r__4__963fbbba.jpeg';
+export const SHEET_POKER_TRUCKER =
+  '/assets/aistudio/Gemini_Generated_Image_f38i7wf38i7wf38i__2__352f4647.jpeg';
 
-export const PHOTO_BARRIO_LAURELES =
-  '/src/assets/images/gorra_barrio_laureles_1796673858954.jpg';
-export const PHOTO_LINEUP_LAURELES =
-  '/src/assets/images/lineup_barrio_laureles_1796676766576.jpg';
+// Nuevas hojas de colección Barrios de Medellín (Fondo negro + base redonda)
+export const SHEET_BARRIO_POBLADO =
+  '/src/assets/images/barrio_poblado_dark_round_1796753275590.jpg';
+export const SHEET_BARRIO_LAURELES =
+  '/src/assets/images/barrio_laureles_dark_round_1796753277151.jpg';
+export const SHEET_BARRIO_COMUNA_13 =
+  '/src/assets/images/barrio_comuna13_dark_round_1796753277258.jpg';
+export const SHEET_BARRIO_CASTILLA =
+  '/src/assets/images/barrio_castilla_dark_round_1796753278051.jpg';
+export const SHEET_BARRIO_MANRIQUE =
+  '/src/assets/images/barrio_manrique_dark_round_1796753279777.jpg';
+export const SHEET_BARRIO_ARANJUEZ =
+  '/src/assets/images/barrio_aranjuez_dark_round_1796753279007.jpg';
 
-export const PHOTO_BARRIO_COMUNA_13 =
-  '/assets/aistudio/Gorra_Comuna_13_60673b95.jpg';
-export const PHOTO_LINEUP_COMUNA_13 =
-  '/src/assets/images/lineup_barrio_comuna13_1796677192647.jpg';
-
-export const PHOTO_BARRIO_ENVIGADO =
-  '/assets/aistudio/Gorra_Envigado_770bd111.jpg';
-export const PHOTO_LINEUP_ENVIGADO =
-  '/src/assets/images/lineup_barrio_envigado_1796677192554.jpg';
-
-export const PHOTO_BARRIO_BELEN =
-  '/src/assets/images/gorra_barrio_belen_1796677193956.jpg';
-export const PHOTO_LINEUP_BELEN =
-  '/src/assets/images/lineup_barrio_belen_1796677192241.jpg';
-
-export const PHOTO_BARRIO_ARANJUEZ =
-  '/src/assets/images/gorra_barrio_aranjuez_1796677193445.jpg';
-export const PHOTO_LINEUP_ARANJUEZ =
-  '/src/assets/images/lineup_barrio_aranjuez_1796677193609.jpg';
-
-export const PHOTO_BARRIOS_LINEUP =
-  '/src/assets/images/barrios_medellin_lineup_1796673859937.jpg';
-
+// Busos y Camisetas (colección original intacta)
 export const PHOTO_BUSO_POKER =
   '/src/assets/images/buso_poker_medellin_1796676766392.jpg';
 export const PHOTO_CAMISETA_POKER =
@@ -47,7 +33,66 @@ export const PHOTO_BUSO_BARRIOS =
 export const PHOTO_CAMISETA_BARRIOS =
   '/src/assets/images/camiseta_barrios_medellin_1796676768108.jpg';
 
-export const POKER_COLORS: ColorOption[] = [
+export const POKER_TRADICIONAL_COLORS: ColorOption[] = [
+  { id: 'pm-01-royal-black', name: 'Royal Black (Negro & Oro)', primaryHex: '#141417', accentHex: '#D4A843' },
+  { id: 'pm-02-raw-canvas', name: 'Raw Canvas (Crema & Tabaco)', primaryHex: '#E8E1D3', accentHex: '#8C522B' },
+  { id: 'pm-03-vino-reserva', name: 'Vino Reserva (Burdeos & Bronce)', primaryHex: '#5E1924', accentHex: '#C4934A' },
+  { id: 'pm-04-monte-carlo', name: 'Monte Carlo (Verde Casino)', primaryHex: '#19432E', accentHex: '#D4A843' },
+  { id: 'pm-05-midnight-navy', name: 'Midnight Navy (Azul & Oro)', primaryHex: '#1A2540', accentHex: '#D4A843' },
+  { id: 'pm-06-golden-white', name: 'Golden White (Blanco & Oro)', primaryHex: '#ECEAE4', accentHex: '#C59633' },
+];
+
+export const POKER_TRUCKER_COLORS: ColorOption[] = [
+  { id: 'pm-trk-01-negro', name: 'Negro & Malla Negra', primaryHex: '#141417', accentHex: '#D4A843' },
+  { id: 'pm-trk-02-blanco-negro', name: 'Blanco, Negro & Oro', primaryHex: '#EFECE6', accentHex: '#141417' },
+  { id: 'pm-trk-03-verde-crema', name: 'Verde Casino & Malla Crema', primaryHex: '#184C35', accentHex: '#E5DEC9' },
+  { id: 'pm-trk-04-burdeos', name: 'Burdeos & Malla Negra', primaryHex: '#651B28', accentHex: '#141417' },
+  { id: 'pm-trk-05-crema-verde', name: 'Crema, Verde & Malla Crema', primaryHex: '#E6DFCE', accentHex: '#184C35' },
+];
+
+export const POBLADO_COLORS: ColorOption[] = [
+  { id: 'poblado-01-verde', name: 'Verde Selva & Ante', primaryHex: '#1A4B34', accentHex: '#C9B18A' },
+  { id: 'poblado-02-negro', name: 'Negro Total & Oro', primaryHex: '#141417', accentHex: '#D4A843' },
+  { id: 'poblado-03-azul', name: 'Azul Marino & Crema', primaryHex: '#1C2A4A', accentHex: '#E5DEC9' },
+  { id: 'poblado-04-crema', name: 'Crema & Carmelo', primaryHex: '#EAE3D5', accentHex: '#9C6334' },
+];
+
+export const LAURELES_COLORS: ColorOption[] = [
+  { id: 'laureles-01-azul', name: 'Azul Marino & Crema', primaryHex: '#1C2A4A', accentHex: '#E5DEC9' },
+  { id: 'laureles-02-verde', name: 'Verde Esmeralda & Oro', primaryHex: '#174B36', accentHex: '#D4A843' },
+  { id: 'laureles-03-crema', name: 'Crema & Marrón Tabaco', primaryHex: '#EAE3D5', accentHex: '#8C522B' },
+  { id: 'laureles-04-negro', name: 'Negro & Oro', primaryHex: '#141417', accentHex: '#D4A843' },
+];
+
+export const COMUNA13_COLORS: ColorOption[] = [
+  { id: 'c13-01-burdeos', name: 'Burdeos & Oro', primaryHex: '#651A28', accentHex: '#D4A843' },
+  { id: 'c13-02-negro', name: 'Negro & Terracota', primaryHex: '#141417', accentHex: '#A65239' },
+  { id: 'c13-03-verde', name: 'Verde Militar & Oro', primaryHex: '#3E462C', accentHex: '#D4A843' },
+  { id: 'c13-04-azul', name: 'Azul Noche & Arena', primaryHex: '#1D2842', accentHex: '#CBB994' },
+];
+
+export const CASTILLA_COLORS: ColorOption[] = [
+  { id: 'cas-01-azul', name: 'Azul Rey & Blanco', primaryHex: '#1E4388', accentHex: '#ECEAE4' },
+  { id: 'cas-02-negro', name: 'Negro & Bronce', primaryHex: '#141417', accentHex: '#C4934A' },
+  { id: 'cas-03-gris', name: 'Gris Carbón & Negro', primaryHex: '#43464B', accentHex: '#141417' },
+  { id: 'cas-04-burdeos', name: 'Burdeos & Crema', primaryHex: '#631C2B', accentHex: '#E2D8C0' },
+];
+
+export const MANRIQUE_COLORS: ColorOption[] = [
+  { id: 'manrique-01-burdeos', name: 'Burdeos & Negro', primaryHex: '#651A2B', accentHex: '#141417' },
+  { id: 'manrique-02-negro', name: 'Negro & Oro', primaryHex: '#141417', accentHex: '#D4A843' },
+  { id: 'manrique-03-verde', name: 'Verde Oliva & Ante', primaryHex: '#4B5334', accentHex: '#CBB28C' },
+  { id: 'manrique-04-azul', name: 'Azul Marino & Burdeos', primaryHex: '#1E2A48', accentHex: '#651A2B' },
+];
+
+export const ARANJUEZ_COLORS: ColorOption[] = [
+  { id: 'arj-01-terracota', name: 'Terracota & Crema', primaryHex: '#9E4130', accentHex: '#E6DEC8' },
+  { id: 'arj-02-negro', name: 'Negro & Oro', primaryHex: '#141417', accentHex: '#D4A843' },
+  { id: 'arj-03-verde', name: 'Verde Bosque & Ante', primaryHex: '#224B34', accentHex: '#9C6B43' },
+  { id: 'arj-04-azul', name: 'Azul Marino & Gris', primaryHex: '#1C2743', accentHex: '#8E9299' },
+];
+
+export const GARMENT_COLORS: ColorOption[] = [
   { id: 'negro-dorado', name: 'Negro / Dorado', primaryHex: '#131316', accentHex: '#D4A843' },
   { id: 'azul-dorado', name: 'Azul Marino / Dorado', primaryHex: '#17223B', accentHex: '#D4A843' },
   { id: 'vinotinto-dorado', name: 'Vinotinto / Dorado', primaryHex: '#541824', accentHex: '#D4A843' },
@@ -56,286 +101,291 @@ export const POKER_COLORS: ColorOption[] = [
   { id: 'verde-dorado', name: 'Verde / Dorado', primaryHex: '#1B3326', accentHex: '#D4A843' },
 ];
 
+export const BUSO_DISTRITO_COLORS: ColorOption[] = [
+  { id: 'distrito-negro', name: 'Negro / Dorado', primaryHex: '#131316', accentHex: '#D4A843' },
+  { id: 'distrito-cafe', name: 'Café Tabaco / Dorado', primaryHex: '#3B261B', accentHex: '#D4A843' },
+  { id: 'distrito-crema', name: 'Crema Arena / Dorado', primaryHex: '#E5DEC9', accentHex: '#2A231C' },
+];
+
 // Ordered strictly by category: 1) Gorras, 2) Busos, 3) Camisetas
 export const PRODUCTS: Product[] = [
   // === 1. GORRAS ===
+  // Poker Medellín — Estilo 1: High Roller Club (Cerrada / Snapback Clásica)
   {
-    id: 'gorra-poker-clasica',
-    slug: 'gorra-poker-medellin-clasica',
-    name: 'Gorra Snapback Poker Medellín — As de Picas',
-    shortTitle: 'Gorra Poker Medellín',
+    id: 'gorra-poker-high-roller',
+    slug: 'gorra-poker-medellin-high-roller-club',
+    name: 'Gorra Poker Medellín — High Roller Club',
+    shortTitle: 'Poker High Roller Club',
     category: 'gorra',
     theme: 'poker',
-    themeLabel: 'Poker Medellín',
-    price: 89000,
+    themeLabel: 'Poker Medellín · Estilo Clásico',
+    price: 60000,
     status: 'disponible',
     isLatest: true,
     description:
-      'Nuestra gorra insignia en 6 combinaciones disponibles. Bordado 3D frontal y lateral, pin metálico de ficha de póker y ribete en visera.',
+      'Estilo clásico cerrado de colección limitada con visera multimaterial (cuero texturizado, ante y dril), bordado 3D de alta densidad frontal y lateral más herraje dorado grabado.',
     highlights: [
-      'Disponible en 6 colores con la misma horma y diseño 3D',
-      'Frase trasera exclusiva: PIENSA. JUEGA. GANA.',
-      'Pin metálico de ficha de póker en la visera',
-      'Ajuste snapback regulable y cómodo (54–61 cm)',
+      '6 referencias exclusivas: Royal Black, Raw Canvas, Vino Reserva, Monte Carlo, Midnight Navy y Golden White',
+      'Bordado 3D de alta densidad frontal y emblema lateral',
+      'Visera multi-material con ribete y herraje dorado grabado',
+      'Ajuste snapback regulable premium (54–61 cm)',
     ],
-    colors: POKER_COLORS,
+    colors: POKER_TRADICIONAL_COLORS,
     sizes: ['Talla Única (Snapback)'],
-    emblemText: 'POKER',
-    emblemSubtext: 'MEDELLÍN',
+    emblemText: 'POKER MEDELLÍN',
+    emblemSubtext: 'HIGH ROLLER CLUB',
     backText: 'PIENSA. JUEGA. GANA.',
-    realPhoto: '/assets/items/poker_negro.jpg',
-    lineupPhoto: PHOTO_POKER_LINEUP,
+    realPhoto: '/assets/items/v2_pm_01_negro.jpg',
+    lineupPhoto: SHEET_POKER_TRADICIONAL,
     colorImages: {
-      'negro-dorado': '/assets/items/poker_negro.jpg',
-      'azul-dorado': '/assets/items/poker_azul.jpg',
-      'vinotinto-dorado': '/assets/items/poker_vinotinto.jpg',
-      'gris-negro': '/assets/items/poker_gris.jpg',
-      'blanco-dorado': '/assets/aistudio/Gorra_Poker_Medellin_8f5e3609.jpg',
-      'verde-dorado': '/assets/items/poker_verde.jpg',
+      'pm-01-royal-black': '/assets/items/v2_pm_01_negro.jpg',
+      'pm-02-raw-canvas': '/assets/items/v2_pm_02_crema.jpg',
+      'pm-03-vino-reserva': '/assets/items/v2_pm_03_burdeos.jpg',
+      'pm-04-monte-carlo': '/assets/items/v2_pm_04_verde.jpg',
+      'pm-05-midnight-navy': '/assets/items/v2_pm_05_azul.jpg',
+      'pm-06-golden-white': '/assets/items/v2_pm_06_blanco.jpg',
     },
-    fitNote: 'Broche snapback trasero regulable con horma estructurada de 6 paneles.',
+    fitNote: 'Horma estructurada de 6 paneles con broche snapback trasero.',
   },
+  // Poker Medellín — Estilo 2: Línea Trucker Mesh (Malla Ventilada)
+  {
+    id: 'gorra-poker-trucker-mesh',
+    slug: 'gorra-poker-medellin-trucker-mesh',
+    name: 'Gorra Poker Medellín — Línea Trucker Mesh',
+    shortTitle: 'Poker Trucker Mesh',
+    category: 'gorra',
+    theme: 'poker',
+    themeLabel: 'Poker Medellín · Estilo Trucker',
+    price: 45000,
+    status: 'disponible',
+    isLatest: true,
+    description:
+      'Estilo Trucker ventilado con malla trasera transpirable, As de Picas bordado en 3D dorado, pin metálico de ficha sobre la visera y ajuste snapback regulable.',
+    highlights: [
+      '5 combinaciones en malla transpirable negra o crema',
+      'Bordado 3D frontal de alta densidad en hilo dorado',
+      'Pin metálico exclusivo Poker Medellín en la visera',
+      'Ajuste snapback regulable ideal para clima cálido',
+    ],
+    colors: POKER_TRUCKER_COLORS,
+    sizes: ['Talla Única (Snapback)'],
+    emblemText: 'POKER MEDELLÍN',
+    emblemSubtext: 'TRUCKER MESH',
+    backText: 'PIENSA. JUEGA. GANA.',
+    realPhoto: '/assets/items/v2_trk_01_negro.jpg',
+    lineupPhoto: SHEET_POKER_TRUCKER,
+    colorImages: {
+      'pm-trk-01-negro': '/assets/items/v2_trk_01_negro.jpg',
+      'pm-trk-02-blanco-negro': '/assets/items/v2_trk_02_blanco_negro.jpg',
+      'pm-trk-03-verde-crema': '/assets/items/v2_trk_03_verde_crema.jpg',
+      'pm-trk-04-burdeos': '/assets/items/v2_trk_04_burdeos.jpg',
+      'pm-trk-05-crema-verde': '/assets/items/v2_trk_05_crema_verde.jpg',
+    },
+    fitNote: 'Copa frontal estructurada con malla trasera ventilada y broche snapback.',
+  },
+
+  // Barrios de Medellín — 6 diseños nuevos (Fondo negro + superficie redonda)
   {
     id: 'gorra-barrio-poblado',
     slug: 'gorra-barrios-el-poblado',
-    name: 'Gorra Snapback Barrios — El Poblado',
+    name: 'Gorra Barrios — El Poblado',
     shortTitle: 'Gorra El Poblado',
     category: 'gorra',
     theme: 'barrios',
     themeLabel: 'Barrios de Medellín',
-    price: 89000,
+    price: 65000,
     status: 'preventa',
     isLatest: true,
     description:
-      'Colección territorial El Poblado disponible en 6 combinaciones de color. Silueta de ciudad y montañas bordadas en 3D, detalle lateral "COMUNA 14", pin metálico exclusivo y ribete en visera.',
+      'Edición Patrimonio 3D con montañas y palmas del Valle de Aburrá, sello lateral "14 MDE", visera en ante o dril con ribete contrastado y herraje metálico.',
     highlights: [
-      'Disponible en los 6 colores de colección (Preventa)',
-      'Bordado frontal 3D "EL POBLADO · MEDELLÍN" y lateral "COMUNA 14"',
-      'Pin metálico exclusivo y visera plana con ribete',
-      'Dril premium de 6 paneles con broche snapback regulable',
+      '4 combinaciones: Verde Selva & Ante, Negro Total & Oro, Azul Marino & Crema y Crema & Carmelo',
+      'Bordado 3D de alta densidad con detalles en oro metálico',
+      'Sello lateral "14 MDE" y herraje metálico en visera',
+      'Ajuste snapback regulable con corona estructurada',
     ],
-    colors: POKER_COLORS,
+    colors: POBLADO_COLORS,
     sizes: ['Talla Única (Snapback)'],
-    emblemText: 'EL POBLADO',
-    emblemSubtext: 'MEDELLÍN · COMUNA 14',
+    emblemText: 'POBLADO',
+    emblemSubtext: 'VALLE DE ABURRÁ · 14 MDE',
     backText: 'ORGULLO. IDENTIDAD. MEDELLÍN.',
-    realPhoto: PHOTO_BARRIO_POBLADO,
-    lineupPhoto: PHOTO_LINEUP_POBLADO,
+    realPhoto: '/assets/items/v3_pob_01_verde.jpg',
+    lineupPhoto: SHEET_BARRIO_POBLADO,
     colorImages: {
-      'negro-dorado': PHOTO_BARRIO_POBLADO,
-      'azul-dorado': '/assets/items/poblado_azul.jpg',
-      'vinotinto-dorado': '/assets/items/poblado_vinotinto.jpg',
-      'gris-negro': '/assets/items/poblado_gris.jpg',
-      'blanco-dorado': '/assets/items/poblado_blanco.jpg',
-      'verde-dorado': '/assets/items/poblado_verde.jpg',
+      'poblado-01-verde': '/assets/items/v3_pob_01_verde.jpg',
+      'poblado-02-negro': '/assets/items/v3_pob_02_negro.jpg',
+      'poblado-03-azul': '/assets/items/v3_pob_03_azul.jpg',
+      'poblado-04-crema': '/assets/items/v3_pob_04_crema.jpg',
     },
-    fitNote: 'Reserva tu unidad en el color que prefieras; despacho en 10 días hábiles.',
+    fitNote: 'Reserva en cualquiera de los 4 colores; despacho en 10 días hábiles.',
   },
   {
     id: 'gorra-barrio-laureles',
     slug: 'gorra-barrios-laureles',
-    name: 'Gorra Snapback Barrios — Laureles',
+    name: 'Gorra Barrios — Laureles',
     shortTitle: 'Gorra Laureles',
     category: 'gorra',
     theme: 'barrios',
     themeLabel: 'Barrios de Medellín',
-    price: 89000,
+    price: 65000,
     status: 'preventa',
     isLatest: true,
     description:
-      'Inspirada en las glorietas arborizadas y la tradición de Laureles, disponible en 6 colores. Emblema circular bordado en relieve 3D, bordado lateral "LA 70", pin metálico y ribete en visera.',
+      'Edición Art Deco & Patrimonio inspirada en las avenidas Circulares del Barrio Jardín. Bordado tridimensional dorado, detalle lateral "CIRCULARES" y herraje de bronce.',
     highlights: [
-      'Disponible en los 6 colores de colección (Preventa)',
-      'Emblema circular en relieve 3D y detalle lateral "LA 70"',
-      'Bordado trasero "ORGULLO. IDENTIDAD. MEDELLÍN."',
-      'Pin metálico exclusivo incluido',
+      '4 combinaciones: Azul Marino & Crema, Verde Esmeralda & Oro, Crema & Marrón Tabaco y Negro & Oro',
+      'Emblema Art Deco tridimensional en hilo dorado',
+      'Bordado lateral "CIRCULARES" con laureles',
+      'Visera de alta resistencia con ajuste snapback regulable',
     ],
-    colors: [
-      POKER_COLORS[1],
-      POKER_COLORS[0],
-      POKER_COLORS[2],
-      POKER_COLORS[3],
-      POKER_COLORS[4],
-      POKER_COLORS[5],
-    ],
+    colors: LAURELES_COLORS,
     sizes: ['Talla Única (Snapback)'],
     emblemText: 'LAURELES',
-    emblemSubtext: 'MEDELLÍN · LA 70',
+    emblemSubtext: 'BARRIO JARDÍN · CIRCULARES',
     backText: 'ORGULLO. IDENTIDAD. MEDELLÍN.',
-    realPhoto: PHOTO_BARRIO_LAURELES,
-    lineupPhoto: PHOTO_LINEUP_LAURELES,
+    realPhoto: '/assets/items/v3_lau_01_azul.jpg',
+    lineupPhoto: SHEET_BARRIO_LAURELES,
     colorImages: {
-      'azul-dorado': PHOTO_BARRIO_LAURELES,
-      'negro-dorado': '/assets/items/laureles_negro.jpg',
-      'vinotinto-dorado': '/assets/items/laureles_vinotinto.jpg',
-      'gris-negro': '/assets/items/laureles_gris.jpg',
-      'blanco-dorado': '/assets/items/laureles_blanco.jpg',
-      'verde-dorado': '/assets/items/laureles_verde.jpg',
+      'laureles-01-azul': '/assets/items/v3_lau_01_azul.jpg',
+      'laureles-02-verde': '/assets/items/v3_lau_02_verde.jpg',
+      'laureles-03-crema': '/assets/items/v3_lau_03_crema.jpg',
+      'laureles-04-negro': '/assets/items/v3_lau_04_negro.jpg',
     },
-    fitNote: 'Horma snapback clásica de 6 cascos con visera plana moldeable.',
+    fitNote: 'Horma snapback regulable de 6 paneles.',
   },
   {
     id: 'gorra-barrio-comuna13',
     slug: 'gorra-barrios-comuna-13',
-    name: 'Gorra Snapback Barrios — Comuna 13',
+    name: 'Gorra Barrios — Comuna 13',
     shortTitle: 'Gorra Comuna 13',
     category: 'gorra',
     theme: 'barrios',
     themeLabel: 'Barrios de Medellín',
-    price: 89000,
+    price: 65000,
     status: 'preventa',
     isLatest: true,
     description:
-      'Edición homenaje a las escaleras y el arte urbano de San Javier en 6 colores disponibles. Bordado geométrico en alto relieve, detalle lateral "SAN JAVIER", pin metálico y ribete en visera.',
+      'Edición Resistencia Urbana homenaje a San Javier. Escalinatas eléctricas y ave en vuelo bordadas en 3D de alta densidad, tag lateral "C13" y visera multitex.',
     highlights: [
-      'Disponible en los 6 colores de colección (Preventa)',
-      'Bordado frontal 3D de escalinatas y lateral "SAN JAVIER"',
-      'Pin metálico exclusivo y visera plana con ribete',
-      'Material resistente con ajuste snapback regulable',
+      '4 combinaciones: Burdeos & Oro, Negro & Terracota, Verde Militar & Oro y Azul Noche & Arena',
+      'Bordado frontal 3D "C-13 SAN JAVIER · RESISTENCIA Y ARTE"',
+      'Grafiti bordado lateral "C13" y herraje de bronce',
+      'Ajuste snapback premium con visera en dril o ante',
     ],
-    colors: [
-      POKER_COLORS[2],
-      POKER_COLORS[0],
-      POKER_COLORS[1],
-      POKER_COLORS[3],
-      POKER_COLORS[4],
-      POKER_COLORS[5],
-    ],
+    colors: COMUNA13_COLORS,
     sizes: ['Talla Única (Snapback)'],
-    emblemText: 'COMUNA 13',
-    emblemSubtext: 'SAN JAVIER · MEDELLÍN',
+    emblemText: 'C-13 SAN JAVIER',
+    emblemSubtext: 'RESISTENCIA Y ARTE',
     backText: 'ORGULLO. IDENTIDAD. MEDELLÍN.',
-    realPhoto: PHOTO_BARRIO_COMUNA_13,
-    lineupPhoto: PHOTO_LINEUP_COMUNA_13,
+    realPhoto: '/assets/items/v3_c13_01_burdeos.jpg',
+    lineupPhoto: SHEET_BARRIO_COMUNA_13,
     colorImages: {
-      'vinotinto-dorado': PHOTO_BARRIO_COMUNA_13,
-      'negro-dorado': '/assets/items/comuna13_negro.jpg',
-      'azul-dorado': '/assets/items/comuna13_azul.jpg',
-      'gris-negro': '/assets/items/comuna13_gris.jpg',
-      'blanco-dorado': '/assets/items/comuna13_blanco.jpg',
-      'verde-dorado': '/assets/items/comuna13_verde.jpg',
+      'c13-01-burdeos': '/assets/items/v3_c13_01_burdeos.jpg',
+      'c13-02-negro': '/assets/items/v3_c13_02_negro.jpg',
+      'c13-03-verde': '/assets/items/v3_c13_03_verde.jpg',
+      'c13-04-azul': '/assets/items/v3_c13_04_azul.jpg',
     },
     fitNote: 'Horma estructurada de 6 paneles con broche snapback trasero.',
   },
   {
-    id: 'gorra-barrio-envigado',
-    slug: 'gorra-barrios-envigado',
-    name: 'Gorra Snapback Barrios — Envigado',
-    shortTitle: 'Gorra Envigado',
+    id: 'gorra-barrio-castilla',
+    slug: 'gorra-barrios-castilla',
+    name: 'Gorra Barrios — Castilla',
+    shortTitle: 'Gorra Castilla',
     category: 'gorra',
     theme: 'barrios',
     themeLabel: 'Barrios de Medellín',
-    price: 89000,
+    price: 65000,
     status: 'preventa',
     isLatest: true,
     description:
-      'Edición Patrimonio en 6 colores disponibles con bordado 3D de montañas y arco tradicional, escudo lateral y pin metálico. Homenaje a la Ciudad Señorial del sur del Valle de Aburrá.',
+      'Edición Tradición & Barrio tributo a la Comuna 5. Escudo futbolero y arquitectura barrial en bordado 3D dorado, sello lateral "C-5" y visera multitex con herraje de bronce.',
     highlights: [
-      'Disponible en los 6 colores de colección (Preventa)',
-      'Bordado frontal 3D en hilo de alta definición',
-      'Escudo lateral bordado y ribete en visera',
-      'Ajuste snapback cómodo y resistente',
+      '4 combinaciones: Azul Rey & Blanco, Negro & Bronce, Gris Carbón & Negro y Burdeos & Crema',
+      'Bordado 3D frontal "CASTILLA · MEDELLÍN" y lateral "C-5"',
+      'Visera multitex con pin metálico de bronce',
+      'Ajuste snapback premium de 6 paneles',
     ],
-    colors: [
-      POKER_COLORS[4],
-      POKER_COLORS[0],
-      POKER_COLORS[1],
-      POKER_COLORS[2],
-      POKER_COLORS[3],
-      POKER_COLORS[5],
-    ],
+    colors: CASTILLA_COLORS,
     sizes: ['Talla Única (Snapback)'],
-    emblemText: 'ENVIGADO',
-    emblemSubtext: 'VALLE DE ABURRÁ',
+    emblemText: 'CASTILLA',
+    emblemSubtext: 'MEDELLÍN · COMUNA 5',
     backText: 'ORGULLO. IDENTIDAD. MEDELLÍN.',
-    realPhoto: PHOTO_BARRIO_ENVIGADO,
-    lineupPhoto: PHOTO_LINEUP_ENVIGADO,
+    realPhoto: '/assets/items/v3_cas_01_azul.jpg',
+    lineupPhoto: SHEET_BARRIO_CASTILLA,
     colorImages: {
-      'blanco-dorado': PHOTO_BARRIO_ENVIGADO,
-      'negro-dorado': '/assets/items/envigado_negro.jpg',
-      'azul-dorado': '/assets/items/envigado_azul.jpg',
-      'vinotinto-dorado': '/assets/items/envigado_vinotinto.jpg',
-      'gris-negro': '/assets/items/envigado_gris.jpg',
-      'verde-dorado': '/assets/items/envigado_verde.jpg',
+      'cas-01-azul': '/assets/items/v3_cas_01_azul.jpg',
+      'cas-02-negro': '/assets/items/v3_cas_02_negro.jpg',
+      'cas-03-gris': '/assets/items/v3_cas_03_gris.jpg',
+      'cas-04-burdeos': '/assets/items/v3_cas_04_burdeos.jpg',
     },
-    fitNote: 'Horma snapback regulable con corona media-alta.',
+    fitNote: 'Horma snapback estructurada de 6 paneles.',
   },
   {
-    id: 'gorra-barrio-belen',
-    slug: 'gorra-barrios-belen',
-    name: 'Gorra Snapback Barrios — Belén',
-    shortTitle: 'Gorra Belén',
+    id: 'gorra-barrio-manrique',
+    slug: 'gorra-barrios-manrique',
+    name: 'Gorra Barrios — Manrique',
+    shortTitle: 'Gorra Manrique',
     category: 'gorra',
     theme: 'barrios',
     themeLabel: 'Barrios de Medellín',
-    price: 89000,
+    price: 65000,
     status: 'preventa',
     isLatest: true,
     description:
-      'Tributo a la Comuna 16 en 6 combinaciones de color. Emblema bordado 3D de atardecer en las montañas y puente urbano, detalle lateral "COMUNA 16", pin metálico y ribete en visera.',
+      'Edición Alma de Tango homenaje a la Comuna 3 Gardeliana. Guitarra, bandoneón y metrocable bordados en 3D dorado sobre visera en ante o dril bicolor.',
     highlights: [
-      'Disponible en los 6 colores de colección (Preventa)',
-      'Bordado frontal 3D "BELÉN · MEDELLÍN" y lateral "COMUNA 16"',
-      'Pin metálico exclusivo y visera plana con ribete',
-      'Ajuste snapback regulable de alta resistencia',
+      '4 combinaciones: Burdeos & Negro, Negro & Oro, Verde Oliva & Ante y Azul Marino & Burdeos',
+      'Bordado frontal 3D "MANRIQUE · CUNA DE TANGO"',
+      'Detalle lateral "COMUNA 3 GARDELIANA" y herraje de bronce',
+      'Ajuste snapback premium y visera multitex',
     ],
-    colors: POKER_COLORS,
+    colors: MANRIQUE_COLORS,
     sizes: ['Talla Única (Snapback)'],
-    emblemText: 'BELÉN',
-    emblemSubtext: 'MEDELLÍN · COMUNA 16',
+    emblemText: 'MANRIQUE',
+    emblemSubtext: 'CUNA DE TANGO · COMUNA 3',
     backText: 'ORGULLO. IDENTIDAD. MEDELLÍN.',
-    realPhoto: PHOTO_BARRIO_BELEN,
-    lineupPhoto: PHOTO_LINEUP_BELEN,
+    realPhoto: '/assets/items/v3_man_01_burdeos.jpg',
+    lineupPhoto: SHEET_BARRIO_MANRIQUE,
     colorImages: {
-      'negro-dorado': PHOTO_BARRIO_BELEN,
-      'azul-dorado': '/assets/items/belen_azul.jpg',
-      'vinotinto-dorado': '/assets/items/belen_vinotinto.jpg',
-      'gris-negro': '/assets/items/belen_gris.jpg',
-      'blanco-dorado': '/assets/items/belen_blanco.jpg',
-      'verde-dorado': '/assets/items/belen_verde.jpg',
+      'manrique-01-burdeos': '/assets/items/v3_man_01_burdeos.jpg',
+      'manrique-02-negro': '/assets/items/v3_man_02_negro.jpg',
+      'manrique-03-verde': '/assets/items/v3_man_03_verde.jpg',
+      'manrique-04-azul': '/assets/items/v3_man_04_azul.jpg',
     },
     fitNote: 'Horma snapback clásica de 6 paneles.',
   },
   {
     id: 'gorra-barrio-aranjuez',
     slug: 'gorra-barrios-aranjuez',
-    name: 'Gorra Snapback Barrios — Aranjuez',
+    name: 'Gorra Barrios — Aranjuez',
     shortTitle: 'Gorra Aranjuez',
     category: 'gorra',
     theme: 'barrios',
     themeLabel: 'Barrios de Medellín',
-    price: 89000,
+    price: 65000,
     status: 'preventa',
     isLatest: true,
     description:
-      'Edición Comuna 4 en 6 combinaciones disponibles. Bordado 3D de arco tradicional y palma botánica sobre dril premium, detalle lateral "COMUNA 4", pin metálico y ribete en visera.',
+      'Edición Cultura & Barrio inspirada en los arcos arquitectónicos tradicionales de la Comuna 4. Bordado 3D dorado, laurel lateral "C-4" y visera multitex en ante o lana.',
     highlights: [
-      'Disponible en los 6 colores de colección (Preventa)',
-      'Bordado frontal 3D "ARANJUEZ · MEDELLÍN" y lateral "COMUNA 4"',
-      'Pin metálico exclusivo y ribete en visera',
-      'Ajuste snapback regulable',
+      '4 combinaciones: Terracota & Crema, Negro & Oro, Verde Bosque & Ante y Azul Marino & Gris',
+      'Bordado 3D frontal arquitectónico "ARANJUEZ · MEDELLÍN"',
+      'Laurel lateral "C-4" y herraje metálico de bronce',
+      'Ajuste snapback regulable de alta resistencia',
     ],
-    colors: [
-      POKER_COLORS[5],
-      POKER_COLORS[0],
-      POKER_COLORS[1],
-      POKER_COLORS[2],
-      POKER_COLORS[3],
-      POKER_COLORS[4],
-    ],
+    colors: ARANJUEZ_COLORS,
     sizes: ['Talla Única (Snapback)'],
     emblemText: 'ARANJUEZ',
     emblemSubtext: 'MEDELLÍN · COMUNA 4',
     backText: 'ORGULLO. IDENTIDAD. MEDELLÍN.',
-    realPhoto: PHOTO_BARRIO_ARANJUEZ,
-    lineupPhoto: PHOTO_LINEUP_ARANJUEZ,
+    realPhoto: '/assets/items/v3_arj_01_terracota.jpg',
+    lineupPhoto: SHEET_BARRIO_ARANJUEZ,
     colorImages: {
-      'verde-dorado': PHOTO_BARRIO_ARANJUEZ,
-      'negro-dorado': '/assets/items/aranjuez_negro.jpg',
-      'azul-dorado': '/assets/items/aranjuez_azul.jpg',
-      'vinotinto-dorado': '/assets/items/aranjuez_vinotinto.jpg',
-      'gris-negro': '/assets/items/aranjuez_gris.jpg',
-      'blanco-dorado': '/assets/items/aranjuez_blanco.jpg',
+      'arj-01-terracota': '/assets/items/v3_arj_01_terracota.jpg',
+      'arj-02-negro': '/assets/items/v3_arj_02_negro.jpg',
+      'arj-03-verde': '/assets/items/v3_arj_03_verde.jpg',
+      'arj-04-azul': '/assets/items/v3_arj_04_azul.jpg',
     },
     fitNote: 'Horma snapback estructurada de 6 paneles.',
   },
@@ -349,7 +399,7 @@ export const PRODUCTS: Product[] = [
     category: 'buso',
     theme: 'poker',
     themeLabel: 'Poker Medellín',
-    price: 189000,
+    price: 250000,
     status: 'disponible',
     isLatest: true,
     description:
@@ -361,9 +411,9 @@ export const PRODUCTS: Product[] = [
       'Puños y pretina en rib acanalado de larga duración',
     ],
     colors: [
-      POKER_COLORS[0],
-      POKER_COLORS[5],
-      POKER_COLORS[2],
+      GARMENT_COLORS[0],
+      GARMENT_COLORS[5],
+      GARMENT_COLORS[2],
     ],
     sizes: ['S', 'M', 'L', 'XL'],
     emblemText: 'POKER',
@@ -373,6 +423,38 @@ export const PRODUCTS: Product[] = [
     fitNote: 'Horma Relaxed Fit colombiana. Pide tu talla habitual para caída amplia.',
   },
   {
+    id: 'buso-poker-edicion-distrito',
+    slug: 'buso-capota-poker-medellin-edicion-distrito',
+    name: 'Buso Capota Doble Estampado — Poker Medellín Distrito',
+    shortTitle: 'Buso Poker Distrito',
+    category: 'buso',
+    theme: 'poker',
+    themeLabel: 'Poker Medellín · Nueva Línea',
+    price: 250000,
+    status: 'disponible',
+    isLatest: true,
+    description:
+      'Nueva línea heavyweight con bordado Poker Medellín en pecho y detalle "PM" en puño, combinada con gran gráfica trasera "Distrito Judicial Medellín 128482" en Negro, Café Tabaco y Crema Arena.',
+    highlights: [
+      'Disponible en 3 colores: Negro, Café Tabaco y Crema Arena',
+      'Frente con emblema As de Picas Poker Medellín y bordado "PM" en puño',
+      'Espalda con gráfica vintage de alto contraste "Medellín 128482"',
+      'Algodón perchado pesado 420 g/m² con capota doble y bolsillo canguro',
+    ],
+    colors: BUSO_DISTRITO_COLORS,
+    sizes: ['S', 'M', 'L', 'XL'],
+    emblemText: 'POKER MEDELLÍN',
+    emblemSubtext: 'EDICIÓN DISTRITO · PM',
+    backText: 'DISTRITO JUDICIAL MEDELLÍN 128482',
+    realPhoto: '/src/assets/images/buso_distrito_negro_1796754020325.jpg',
+    colorImages: {
+      'distrito-negro': '/src/assets/images/buso_distrito_negro_1796754020325.jpg',
+      'distrito-cafe': '/src/assets/images/buso_distrito_cafe_1796754021044.jpg',
+      'distrito-crema': '/src/assets/images/buso_distrito_crema_1796754023076.jpg',
+    },
+    fitNote: 'Horma Oversize Boxy en algodón pesado de 420 g/m².',
+  },
+  {
     id: 'buso-barrio-comuna13',
     slug: 'buso-barrios-comuna-13',
     name: 'Buso Capota Barrios — Comuna 13',
@@ -380,7 +462,7 @@ export const PRODUCTS: Product[] = [
     category: 'buso',
     theme: 'barrios',
     themeLabel: 'Barrios de Medellín',
-    price: 195000,
+    price: 250000,
     status: 'preventa',
     isLatest: true,
     description:
@@ -392,8 +474,8 @@ export const PRODUCTS: Product[] = [
       'Ojales y punteras doradas con bolsillo canguro reforzado',
     ],
     colors: [
-      POKER_COLORS[0],
-      POKER_COLORS[2],
+      GARMENT_COLORS[0],
+      GARMENT_COLORS[2],
     ],
     sizes: ['S', 'M', 'L', 'XL'],
     emblemText: 'COMUNA 13',
@@ -412,7 +494,7 @@ export const PRODUCTS: Product[] = [
     category: 'camiseta',
     theme: 'poker',
     themeLabel: 'Poker Medellín',
-    price: 95000,
+    price: 70000,
     status: 'disponible',
     isLatest: true,
     description:
@@ -424,9 +506,9 @@ export const PRODUCTS: Product[] = [
       'Hombro caído con corte boxy contemporáneo',
     ],
     colors: [
-      POKER_COLORS[0],
-      POKER_COLORS[4],
-      POKER_COLORS[3],
+      GARMENT_COLORS[0],
+      GARMENT_COLORS[4],
+      GARMENT_COLORS[3],
     ],
     sizes: ['S', 'M', 'L', 'XL'],
     emblemText: 'POKER',
@@ -443,7 +525,7 @@ export const PRODUCTS: Product[] = [
     category: 'camiseta',
     theme: 'barrios',
     themeLabel: 'Barrios de Medellín',
-    price: 95000,
+    price: 70000,
     status: 'preventa',
     isLatest: true,
     description:
@@ -455,9 +537,9 @@ export const PRODUCTS: Product[] = [
       'Gráfica dorada metalizada de alta definición',
     ],
     colors: [
-      POKER_COLORS[4],
-      POKER_COLORS[0],
-      POKER_COLORS[5],
+      GARMENT_COLORS[4],
+      GARMENT_COLORS[0],
+      GARMENT_COLORS[5],
     ],
     sizes: ['S', 'M', 'L', 'XL'],
     emblemText: 'MEDELLÍN',
