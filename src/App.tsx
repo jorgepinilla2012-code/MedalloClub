@@ -22,6 +22,13 @@ import {
 
 const STORAGE_CART_KEY = 'medallo_club_cart_v1';
 const STORAGE_ORDERS_KEY = 'medallo_club_orders_v1';
+async function syncOrder(order:OrderRecord,reference?:string):Promise<OrderRecord|null>{
+ if(!order.trackingToken)return null;
+ const res=await fetch('https://zfjjddbnvjnzoanakrdn.supabase.co/functions/v1/mc-customer-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:Number(order.orderNumber.replace('MC-','')),token:order.trackingToken,reference})});
+ if(res.status===404)return null;
+ if(!res.ok)throw Error('No fue posible actualizar el pedido. Intenta nuevamente.');
+ const d=await res.json();return {...order,total:Number(d.total),live:d,paymentStatus:d.pendingReport||d.paymentStatus==='pagado'?'comprobante_enviado':'pendiente_consignacion'};
+}
 
 type CategoryFilter = 'todos' | ProductCategory;
 type ThemeFilter = 'todos' | DesignTheme;
@@ -70,7 +77,7 @@ export default function App() {
   const [orders, setOrders] = useState<OrderRecord[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_ORDERS_KEY);
-      return saved ? (JSON.parse(saved) as OrderRecord[]) : [];
+      return saved ? (JSON.parse(saved) as OrderRecord[]).filter(o=>o.trackingToken) : [];
     } catch {
       return [];
     }
@@ -216,19 +223,25 @@ export default function App() {
     setCart([]);
   };
 
-  const handleAttachReference = (orderNumber: string, reference: string) => {
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.orderNumber === orderNumber
-          ? {
-              ...order,
-              paymentReference: reference,
-              paymentStatus: 'comprobante_enviado',
-            }
-          : order
-      )
-    );
-    showToast(`Comprobante registrado para ${orderNumber}`);
+  const [syncError,setSyncError]=useState('');
+  useEffect(()=>{
+    if(adminMode)return;
+    let active=true;
+    const refresh=async()=>{
+      try{
+        const snapshot=JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY)||'[]') as OrderRecord[];
+        const results=await Promise.all(snapshot.map(async o=>({number:o.orderNumber,token:o.trackingToken,value:await syncOrder(o)})));
+        if(active){setOrders(prev=>prev.flatMap(o=>{const match=results.find(r=>r.number===o.orderNumber&&r.token===o.trackingToken);return match?(match.value?[match.value]:[]):[o];}));setSyncError('');}
+      }catch{if(active)setSyncError('No se pudo actualizar el historial. Los datos guardados pueden estar desactualizados.');}
+    };
+    void refresh();
+    const timer=window.setInterval(refresh,30000);
+    window.addEventListener('focus',refresh);
+    return()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',refresh);};
+  },[currentPage,adminMode]);
+  const handleAttachReference = async (orderNumber:string,reference:string) => {
+    const order=orders.find(o=>o.orderNumber===orderNumber);if(!order)return;
+    try{const updated=await syncOrder(order,reference);setOrders(prev=>prev.flatMap(o=>o.orderNumber===orderNumber?(updated?[updated]:[]):[o]));showToast(updated?'Comprobante enviado para revisión':'Pedido no disponible');}catch(e){showToast(e instanceof Error?e.message:'Error al registrar comprobante');}
   };
 
   const renderCategoryFilters = () => (
@@ -436,6 +449,7 @@ export default function App() {
         {/* PAGE 3: MIS PEDIDOS (Página independiente) */}
         {currentPage === 'pedidos' && (
           <OrdersPage
+            syncError={syncError}
             orders={orders}
             onAttachReference={handleAttachReference}
             onGoCatalog={() => navigateTo('catalogo')}
