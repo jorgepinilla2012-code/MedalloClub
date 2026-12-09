@@ -1,7 +1,7 @@
 import { ColorOption, Product } from '../types';
 
 export const PHOTO_POKER_HERO =
-  '/src/assets/images/hero_medallo_coleccion_blanca_1796830846180.jpg';
+  '/src/assets/images/hero_medallo_v_final_1796832450655.jpg';
 
 // Nuevas hojas de colección Poker Medellín (2 estilos)
 export const SHEET_POKER_TRADICIONAL =
