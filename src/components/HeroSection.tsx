@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="relative h-full min-h-[320px] lg:min-h-[440px] rounded-xl overflow-hidden bg-[#141418] border border-white/[0.08]">
               <img
                 src={PHOTO_POKER_HERO}
-                alt="Colección Medallo Club: gorras Poker Medellín y Barrios El Poblado, buso Barrios Comuna 13 y camiseta Poker Medellín"
+                alt="Colección Medallo Club: gorra blanca Poker Medellín, gorra Barrios El Poblado, buso Barrios Comuna 13 y camiseta Poker Medellín"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />

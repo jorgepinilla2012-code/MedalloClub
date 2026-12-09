@@ -1,7 +1,7 @@
 import { ColorOption, Product } from '../types';
 
 export const PHOTO_POKER_HERO =
-  '/src/assets/images/hero_medallo_coleccion_1796829985655.jpg';
+  '/src/assets/images/hero_medallo_coleccion_blanca_1796830846180.jpg';
 
 // Nuevas hojas de colección Poker Medellín (2 estilos)
 export const SHEET_POKER_TRADICIONAL =
@@ -34,18 +34,18 @@ export const PHOTO_CAMISETA_BARRIOS =
   '/src/assets/images/camiseta_barrios_medellin_1796676768108.jpg';
 
 export const POKER_TRADICIONAL_COLORS: ColorOption[] = [
+  { id: 'pm-06-golden-white', name: 'Golden White (Blanco & Oro)', primaryHex: '#ECEAE4', accentHex: '#C59633' },
   { id: 'pm-01-royal-black', name: 'Royal Black (Negro & Oro)', primaryHex: '#141417', accentHex: '#D4A843' },
   { id: 'pm-02-raw-canvas', name: 'Raw Canvas (Crema & Tabaco)', primaryHex: '#E8E1D3', accentHex: '#8C522B' },
   { id: 'pm-03-vino-reserva', name: 'Vino Reserva (Burdeos & Bronce)', primaryHex: '#5E1924', accentHex: '#C4934A' },
   { id: 'pm-04-monte-carlo', name: 'Monte Carlo (Verde Casino)', primaryHex: '#19432E', accentHex: '#D4A843' },
   { id: 'pm-05-midnight-navy', name: 'Midnight Navy (Azul & Oro)', primaryHex: '#1A2540', accentHex: '#D4A843' },
-  { id: 'pm-06-golden-white', name: 'Golden White (Blanco & Oro)', primaryHex: '#ECEAE4', accentHex: '#C59633' },
 ];
 
 export const POKER_TRUCKER_COLORS: ColorOption[] = [
+  { id: 'pm-trk-03-verde-crema', name: 'Verde Casino & Malla Crema', primaryHex: '#184C35', accentHex: '#E5DEC9' },
   { id: 'pm-trk-01-negro', name: 'Negro & Malla Negra', primaryHex: '#141417', accentHex: '#D4A843' },
   { id: 'pm-trk-02-blanco-negro', name: 'Blanco, Negro & Oro', primaryHex: '#EFECE6', accentHex: '#141417' },
-  { id: 'pm-trk-03-verde-crema', name: 'Verde Casino & Malla Crema', primaryHex: '#184C35', accentHex: '#E5DEC9' },
   { id: 'pm-trk-04-burdeos', name: 'Burdeos & Malla Negra', primaryHex: '#651B28', accentHex: '#141417' },
   { id: 'pm-trk-05-crema-verde', name: 'Crema, Verde & Malla Crema', primaryHex: '#E6DFCE', accentHex: '#184C35' },
 ];
@@ -102,8 +102,8 @@ export const GARMENT_COLORS: ColorOption[] = [
 ];
 
 export const BUSO_DISTRITO_COLORS: ColorOption[] = [
-  { id: 'distrito-negro', name: 'Negro / Dorado', primaryHex: '#131316', accentHex: '#D4A843' },
   { id: 'distrito-cafe', name: 'Café Tabaco / Dorado', primaryHex: '#3B261B', accentHex: '#D4A843' },
+  { id: 'distrito-negro', name: 'Negro / Dorado', primaryHex: '#131316', accentHex: '#D4A843' },
   { id: 'distrito-crema', name: 'Crema Arena / Dorado', primaryHex: '#E5DEC9', accentHex: '#2A231C' },
 ];
 
@@ -125,7 +125,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Estilo clásico cerrado de colección limitada con visera multimaterial (cuero texturizado, ante y dril), bordado 3D de alta densidad frontal y lateral más herraje dorado grabado.',
     highlights: [
-      '6 referencias exclusivas: Royal Black, Raw Canvas, Vino Reserva, Monte Carlo, Midnight Navy y Golden White',
+      '6 referencias exclusivas: Golden White, Royal Black, Raw Canvas, Vino Reserva, Monte Carlo y Midnight Navy',
       'Bordado 3D de alta densidad frontal y emblema lateral',
       'Visera multi-material con ribete y herraje dorado grabado',
       'Ajuste snapback regulable premium (54–61 cm)',
@@ -135,7 +135,7 @@ export const PRODUCTS: Product[] = [
     emblemText: 'POKER MEDELLÍN',
     emblemSubtext: 'HIGH ROLLER CLUB',
     backText: 'PIENSA. JUEGA. GANA.',
-    realPhoto: '/assets/items/v2_pm_01_negro.jpg',
+    realPhoto: '/assets/items/v2_pm_06_blanco.jpg',
     lineupPhoto: SHEET_POKER_TRADICIONAL,
     colorImages: {
       'pm-01-royal-black': '/assets/items/v2_pm_01_negro.jpg',
@@ -172,7 +172,7 @@ export const PRODUCTS: Product[] = [
     emblemText: 'POKER MEDELLÍN',
     emblemSubtext: 'TRUCKER MESH',
     backText: 'PIENSA. JUEGA. GANA.',
-    realPhoto: '/assets/items/v2_trk_01_negro.jpg',
+    realPhoto: '/assets/items/v2_trk_03_verde_crema.jpg',
     lineupPhoto: SHEET_POKER_TRUCKER,
     colorImages: {
       'pm-trk-01-negro': '/assets/items/v2_trk_01_negro.jpg',
@@ -419,7 +419,12 @@ export const PRODUCTS: Product[] = [
     emblemText: 'POKER',
     emblemSubtext: 'MEDELLÍN',
     backText: 'PIENSA. JUEGA. GANA.',
-    realPhoto: PHOTO_BUSO_POKER,
+    realPhoto: '/assets/items/v4_buso_poker_negro.jpg',
+    colorImages: {
+      'negro-dorado': '/assets/items/v4_buso_poker_negro.jpg',
+      'verde-dorado': '/assets/items/v4_buso_poker_verde.jpg',
+      'vinotinto-dorado': '/assets/items/v4_buso_poker_vinotinto.jpg',
+    },
     fitNote: 'Horma Relaxed Fit colombiana. Pide tu talla habitual para caída amplia.',
   },
   {
@@ -434,9 +439,9 @@ export const PRODUCTS: Product[] = [
     status: 'disponible',
     isLatest: true,
     description:
-      'Nueva línea heavyweight con bordado Poker Medellín en pecho y detalle "PM" en puño, combinada con gran gráfica trasera "Distrito Judicial Medellín 128482" en Negro, Café Tabaco y Crema Arena.',
+      'Nueva línea heavyweight con bordado Poker Medellín en pecho y detalle "PM" en puño, combinada con gran gráfica trasera "Distrito Judicial Medellín 128482" en Café Tabaco, Negro y Crema Arena.',
     highlights: [
-      'Disponible en 3 colores: Negro, Café Tabaco y Crema Arena',
+      'Disponible en 3 colores: Café Tabaco, Negro y Crema Arena',
       'Frente con emblema As de Picas Poker Medellín y bordado "PM" en puño',
       'Espalda con gráfica vintage de alto contraste "Medellín 128482"',
       'Algodón perchado pesado 420 g/m² con capota doble y bolsillo canguro',
@@ -446,11 +451,11 @@ export const PRODUCTS: Product[] = [
     emblemText: 'POKER MEDELLÍN',
     emblemSubtext: 'EDICIÓN DISTRITO · PM',
     backText: 'DISTRITO JUDICIAL MEDELLÍN 128482',
-    realPhoto: '/src/assets/images/buso_distrito_negro_1796754020325.jpg',
+    realPhoto: '/src/assets/images/buso_distrito_cafe_homog_1796831289744.jpg',
     colorImages: {
-      'distrito-negro': '/src/assets/images/buso_distrito_negro_1796754020325.jpg',
-      'distrito-cafe': '/src/assets/images/buso_distrito_cafe_1796754021044.jpg',
-      'distrito-crema': '/src/assets/images/buso_distrito_crema_1796754023076.jpg',
+      'distrito-cafe': '/src/assets/images/buso_distrito_cafe_homog_1796831289744.jpg',
+      'distrito-negro': '/src/assets/images/buso_distrito_negro_homog_1796831289559.jpg',
+      'distrito-crema': '/src/assets/images/buso_distrito_crema_homog_1796831292086.jpg',
     },
     fitNote: 'Horma Oversize Boxy en algodón pesado de 420 g/m².',
   },
@@ -481,7 +486,11 @@ export const PRODUCTS: Product[] = [
     emblemText: 'COMUNA 13',
     emblemSubtext: 'SAN JAVIER · MEDELLÍN',
     backText: 'ORGULLO. IDENTIDAD. MEDELLÍN.',
-    realPhoto: PHOTO_BUSO_BARRIOS,
+    realPhoto: '/assets/items/v4_buso_barrios_negro.jpg',
+    colorImages: {
+      'negro-dorado': '/assets/items/v4_buso_barrios_negro.jpg',
+      'vinotinto-dorado': '/assets/items/v4_buso_barrios_vinotinto.jpg',
+    },
     fitNote: 'Horma urbana amplia con puños ajustados.',
   },
 
@@ -514,7 +523,12 @@ export const PRODUCTS: Product[] = [
     emblemText: 'POKER',
     emblemSubtext: 'MEDELLÍN',
     backText: 'PIENSA. JUEGA. GANA.',
-    realPhoto: PHOTO_CAMISETA_POKER,
+    realPhoto: '/assets/items/v4_tee_poker_negro.jpg',
+    colorImages: {
+      'negro-dorado': '/assets/items/v4_tee_poker_negro.jpg',
+      'blanco-dorado': '/assets/items/v4_tee_poker_blanco.jpg',
+      'gris-negro': '/assets/items/v4_tee_poker_gris.jpg',
+    },
     fitNote: 'Corte Oversize Boxy. Si prefieres ajuste clásico, elige una talla menos.',
   },
   {
@@ -545,7 +559,12 @@ export const PRODUCTS: Product[] = [
     emblemText: 'MEDELLÍN',
     emblemSubtext: 'BARRIOS',
     backText: 'ORGULLO. IDENTIDAD. MEDELLÍN.',
-    realPhoto: PHOTO_CAMISETA_BARRIOS,
+    realPhoto: '/assets/items/v4_tee_barrios_blanco.jpg',
+    colorImages: {
+      'blanco-dorado': '/assets/items/v4_tee_barrios_blanco.jpg',
+      'negro-dorado': '/assets/items/v4_tee_barrios_negro.jpg',
+      'verde-dorado': '/assets/items/v4_tee_barrios_verde.jpg',
+    },
     fitNote: 'Corte Boxy Oversize unisex.',
   },
 ];
