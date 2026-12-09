@@ -7,12 +7,14 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface OrdersPageProps {
   orders: OrderRecord[];
+  syncError?: string;
   onAttachReference: (orderNumber: string, reference: string) => void;
   onGoCatalog: () => void;
 }
 
 export const OrdersPage: React.FC<OrdersPageProps> = ({
   orders,
+  syncError,
   onAttachReference,
   onGoCatalog,
 }) => {
@@ -32,6 +34,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({
         </p>
       </div>
 
+      {syncError && <p role="alert" className="text-amber-400 mb-4">{syncError}</p>}
       {orders.length === 0 ? (
         <div className="p-12 rounded-xl bg-[#141418] border border-white/[0.08] text-center">
           <PackageCheck className="w-10 h-10 text-[#5C5A55] mx-auto mb-3" />
@@ -82,13 +85,16 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({
                         : 'text-[#D4A843]'
                     }`}
                   >
-                    {order.paymentStatus === 'comprobante_enviado'
-                      ? `Consignación registrada (${order.paymentReference})`
-                      : 'Pendiente de consignación'}
+                    {order.live ? (order.live.pendingReport ? 'Comprobante pendiente de revisión' : 'Pago: '+order.live.paymentStatus) : 'Consultando estado…'}
                   </p>
                 </div>
               </div>
 
+              {order.live && <div className="text-sm space-y-2 border-b border-white/10 pb-3">
+                <p>Estado del pedido: {order.live.orderStatus}</p>
+                <p>Recaudo confirmado: {formatCOP(order.live.paid)} · Saldo: {formatCOP(order.live.balance)}</p>
+                {order.live.shipments.map((s,i)=><p key={i}>Despacho: {s.status} · {s.carrier||'Por asignar'} · Guía: {s.tracking||'Pendiente'}</p>)}
+              </div>}
               <ul className="text-sm text-[#D2CFC7] space-y-1.5">
                 {order.items.map((item) => (
                   <li key={item.key} className="flex justify-between gap-2">
@@ -102,7 +108,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({
                 ))}
               </ul>
 
-              {order.paymentStatus === 'pendiente_consignacion' && (
+              {!syncError && order.live && !order.live.pendingReport && order.live.balance > 0 && order.live.orderStatus !== 'cancelado' && (
                 <div className="pt-3 border-t border-white/[0.07] flex flex-col sm:flex-row gap-2.5">
                   <input
                     type="text"
