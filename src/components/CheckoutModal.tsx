@@ -110,7 +110,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     const serialized=JSON.stringify(payload);
     if(attempt.current?.payload!==serialized)attempt.current={payload:serialized,reference:'checkout:'+crypto.randomUUID()};
     busy.current=true;setSubmitting(true);
-    let orderNum:string;
+    let orderNum:string; const trackingToken=attempt.current.reference;
     try {
       const response=await fetch('https://zfjjddbnvjnzoanakrdn.supabase.co/functions/v1/mc-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,reference:attempt.current.reference})});
       const result=await response.json();
@@ -121,6 +121,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
     const newOrder: OrderRecord = {
       orderNumber: orderNum,
+      trackingToken,
       createdAt: new Date().toISOString(),
       customerName: customerName.trim(),
       documentId: documentId.trim(),
