@@ -70,6 +70,8 @@ export interface BankChannel {
 
 export interface OrderRecord {
   orderNumber: string;
+  trackingToken?: string;
+  live?: { paid:number; balance:number; orderStatus:string; paymentStatus:string; pendingReport:boolean; shipments:{carrier:string;tracking:string;status:string}[] };
   createdAt: string;
   customerName: string;
   documentId: string;
